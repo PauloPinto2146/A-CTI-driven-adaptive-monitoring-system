@@ -1,0 +1,98 @@
+
+A threat report exposes:
+A sophisticated malware campaign is distributing both Gh0st Remote Access Trojan and CloverPlus adware simultaneously through obfuscated loaders. The loader drops encrypted payloads from its resource section, with one being adware and another a Gh0st RAT DLL module executed via rundll32.exe. The RAT employs multiple persistence mechanisms including registry run keys, Windows services, and Remote Access service manipulation. It features capabilities for token manipulation, DNS hijacking, keylogging targeting RDP sessions, system reconnaissance, and dead drop resolver techniques for C2 communication. The malware specifically targets security tools by blocking antivirus domains through DNS spoofing and hosts file modification. This dual-payload approach provides attackers with long-term system access while generating immediate profit through adware monetization.
+
+With the following attack pattern:
+
+    The attack pattern T1056.001-Keylogging is described as:
+    "Adversaries may log user keystrokes to intercept credentials as the user types them. Keylogging is likely to be used to acquire credentials for new access opportunities when [OS Credential Dumping](https://attack.mitre.org/techniques/T1003) efforts are not effective, and may require an adversary to intercept keystrokes on a system for a substantial period of time before credentials can be successfully captured. In order to increase the likelihood of capturing credentials quickly, an adversary may also perform actions such as clearing browser cookies to force users to reauthenticate to systems.(Citation: Talos Kimsuky Nov 2021)
+
+Keylogging is the most prevalent type of input capture, with many different ways of intercepting keystrokes.(Citation: Adventures of a Keystroke) Some methods include:
+
+* Hooking API callbacks used for processing keystrokes. Unlike [Credential API Hooking](https://attack.mitre.org/techniques/T1056/004), this focuses solely on API functions intended for processing keystroke data.
+* Reading raw keystroke data from the hardware buffer.
+* Windows Registry modifications.
+* Custom drivers.
+* [Modify System Image](https://attack.mitre.org/techniques/T1601) may provide adversaries with hooks into the operating system of network devices to read raw keystrokes for login sessions.(Citation: Cisco Blog Legacy Device Attacks) "
+            
+
+            The attack pattern T1056.001 is detected using DET0089 (Behavioral Detection of Keylogging Activity Across Platforms) which has the following Windows analytics associated:
+     - AN0243 described as: "Monitors suspicious usage of Windows API calls like SetWindowsHookEx, GetKeyState, or polling functions within non-UI service processes, combined with Registry or driver modifications." with mutable elements:
+         . TargetImage: Scope to sensitive GUI/session processes like winlogon.exe or osk.exe
+         . AccessMask: Can be tuned to 0x1fffff for full-access injection detection
+         . TimeWindow: Tunable for sustained polling or multiple registry edits in short succession
+
+
+With the following vulnerabilities:
+
+- CVE-2023-27350: This vulnerability allows remote attackers to bypass authentication on affected installations of PaperCut NG 22.0.5 (Build 63914). Authentication is not required to exploit this vulnerability. The specific flaw exists within the SetupCompleted class. The issue results from improper access control. An attacker can leverage this vulnerability to bypass authentication and execute arbitrary code in the context of SYSTEM. Was ZDI-CAN-18987.
+  Attack vector: NETWORK; attack complexity: LOW; privileges required: NONE; user interaction: NONE
+  Impact: HIGH on confidentiality, HIGH on integrity, HIGH on availability
+
+
+The attack pattern is monitored using these Windows security events:
+
+Event 4656 (subcategory File System:
+	- Summary: A handle to an object was requested.
+			
+
+Event 4656 (subcategory Kernel Object:
+	- Summary: A handle to an object was requested.
+			
+
+Event 4656 (subcategory Registry:
+	- Summary: A handle to an object was requested.
+			
+
+Event 4657 (subcategory Registry:
+	- Summary: A registry value was modified.
+			
+
+Event 4663 (subcategory File System:
+	- Summary: An attempt was made to access an object.
+			
+
+Event 4663 (subcategory Kernel Object:
+	- Summary: An attempt was made to access an object.
+			
+
+Event 4663 (subcategory Registry:
+	- Summary: An attempt was made to access an object.
+			
+
+Event 4670 (subcategory File System:
+	- Summary: Permissions on an object were changed.
+			
+
+Event 4670 (subcategory Registry:
+	- Summary: Permissions on an object were changed.
+			
+
+
+These events are only generated if a System Access Control List (SACL) is defined.
+
+Task:
+Select which objects should receive a SACL audit rule so that the events above are generated
+for this attack pattern. Prefer the narrowest path that captures the behaviour.
+Return a JSON object with the keys: fileRules and registryRules.
+
+Allowed values (use ONLY these):
+	- identity: Everyone | Authenticated Users | Users | Administrators | SYSTEM
+	- propagationFlags: None | NoPropagateInherit | InheritOnly
+	- auditFlags: Success | Failure (one or both)
+
+	fileRules (file system paths; must be in the layout above or descendants of a listed directory):
+	- rights (individual rights only, no composites): ReadData, WriteData, AppendData, ReadExtendedAttributes, WriteExtendedAttributes, ExecuteFile, DeleteSubdirectoriesAndFiles, ReadAttributes, WriteAttributes, Delete, ReadPermissions, ChangePermissions, TakeOwnership
+	- inheritanceFlags: ContainerInherit | ObjectInherit (both, one, or empty for the object only)
+	
+	registryRules (PowerShell provider format, e.g. HKLM:\SYSTEM\CurrentControlSet\Services\Tcpip\Parameters;
+	any standard Windows registry key):
+	- rights (individual rights only): QueryValues, SetValue, CreateSubKey, EnumerateSubKeys, Notify, CreateLink, Delete, ReadPermissions, ChangePermissions, TakeOwnership
+	- inheritanceFlags: ContainerInherit (or empty for the key only)
+	
+Rules:
+- Choose rights that match the attack behaviour (e.g. WriteData/AppendData for file
+  modification, SetValue for registry value changes), not broad access.
+- ContainerInherit+ObjectInherit with propagationFlags=None applies to the folder, its
+  subfolders and files. InheritOnly excludes the folder itself.
+	

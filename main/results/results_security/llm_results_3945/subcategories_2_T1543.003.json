@@ -1,0 +1,27 @@
+{
+    "fileRules":
+    [],
+    "registryRules":
+    [
+        {
+            "path": "HKLM:\\SYSTEM\\CurrentControlSet\\Services",
+            "rights":
+            [
+                "CreateSubKey",
+                "SetValue",
+                "WriteKey",
+                "Delete",
+                "ChangePermissions"
+            ],
+            "inheritanceFlags":
+            [
+                "ContainerInherit",
+                "ObjectInherit"
+            ],
+            "propagationFlags":
+            [],
+            "justification": "Audits creation of new service subkeys and any modifications to service configuration values (e.g., ImagePath, Start, Type). These actions generate the required 4656/4657/4663/4670 events and directly correspond to the Windows Service creation/modification behavior described in T1543.003.",
+            "derivation": "Derived from ATT&CK technique T1543.003 (Windows Service) and the threat report indicating the RAT uses Windows services for persistence."
+        }
+    ]
+}

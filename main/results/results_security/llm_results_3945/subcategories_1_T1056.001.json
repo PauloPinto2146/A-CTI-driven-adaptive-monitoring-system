@@ -1,0 +1,39 @@
+{
+    "fileRules":
+    [
+        {
+            "path": "C:\\Windows\\Temp\\gh0st.dll",
+            "rights":
+            [
+                "ReadData",
+                "ReadAttributes",
+                "ReadPermissions",
+                "ReadAndExecute",
+                "ExecuteFile"
+            ],
+            "inheritanceFlags":
+            [],
+            "propagationFlags":
+            [],
+            "justification": "The Gh0st RAT DLL implements the keylogging functionality. Auditing read/execute access to this file generates handle‑request (4656) and access‑attempt (4663) events when the DLL is loaded via rundll32.exe, directly reflecting the T1056.001 behavior.",
+            "derivation": "Derived from the threat report that the Gh0st RAT DLL module is dropped and executed via rundll32.exe for keylogging."
+        }
+    ],
+    "registryRules":
+    [
+        {
+            "path": "HKLM:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Windows",
+            "rights":
+            [
+                "SetValue",
+                "WriteKey"
+            ],
+            "inheritanceFlags":
+            [],
+            "propagationFlags":
+            [],
+            "justification": "Keyloggers that use SetWindowsHookEx often employ the AppInit_DLLs mechanism. Monitoring modifications to the LoadAppInit_DLLs value in this key captures the registry changes that load a malicious DLL for keylogging, producing 4657/4663 events.",
+            "derivation": "Derived from the detection description (AN0243) which cites registry modifications as an indicator for keylogging activity."
+        }
+    ]
+}

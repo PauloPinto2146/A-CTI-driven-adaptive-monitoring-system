@@ -1,0 +1,102 @@
+
+A threat report exposes:
+INC has evolved from an emerging ransomware-as-a-service operation into one of the most active groups in 2026, claiming over 800 victims since 2023. The disruption of LockBit and BlackCat's shutdown created opportunities for INC to expand as affiliates migrated. Both Windows and Linux/ESXi encryptors have been rewritten in Rust, enabling cross-platform development and increasing analysis complexity. Recent incidents reveal updated tooling, including a modified credential dumper targeting newer Veeam backup deployments with support for salted DPAPI encryption. INC's influence extends beyond its operations; following the 2024 source code sale for $300,000, related families like Lynx and Sinobi emerged. United States organizations account for over 65% of victims, with legal services, manufacturing, construction, technology, and healthcare among the most targeted sectors.
+
+With the following attack pattern:
+
+    The attack pattern T1557-Adversary-in-the-Middle is described as:
+    "Adversaries may attempt to position themselves between two or more networked devices using an adversary-in-the-middle (AiTM) technique to support follow-on behaviors such as [Network Sniffing](https://attack.mitre.org/techniques/T1040), [Transmitted Data Manipulation](https://attack.mitre.org/techniques/T1565/002), or replay attacks ([Exploitation for Credential Access](https://attack.mitre.org/techniques/T1212)). By abusing features of common networking protocols that can determine the flow of network traffic (e.g. ARP, DNS, LLMNR, etc.), adversaries may force a device to communicate through an adversary controlled system so they can collect information or perform additional actions.(Citation: Rapid7 MiTM Basics)
+
+For example, adversaries may manipulate victim DNS settings to enable other malicious activities such as preventing/redirecting users from accessing legitimate sites and/or pushing additional malware.(Citation: ttint_rat)(Citation: dns_changer_trojans)(Citation: ad_blocker_with_miner) Adversaries may also manipulate DNS and leverage their position in order to intercept user credentials, including access tokens ([Steal Application Access Token](https://attack.mitre.org/techniques/T1528)) and session cookies ([Steal Web Session Cookie](https://attack.mitre.org/techniques/T1539)).(Citation: volexity_0day_sophos_FW)(Citation: Token tactics) [Downgrade Attack](https://attack.mitre.org/techniques/T1689)s can also be used to establish an AiTM position, such as by negotiating a less secure, deprecated, or weaker version of communication protocol (SSL/TLS) or encryption algorithm.(Citation: mitm_tls_downgrade_att)(Citation: taxonomy_downgrade_att_tls)(Citation: tlseminar_downgrade_att)
+
+Adversaries may also leverage the AiTM position to attempt to monitor and/or modify traffic, such as in [Transmitted Data Manipulation](https://attack.mitre.org/techniques/T1565/002). Adversaries can setup a position similar to AiTM to prevent traffic from flowing to the appropriate destination, potentially to impair defenses and/or in support of a [Network Denial of Service](https://attack.mitre.org/techniques/T1498)."
+            
+
+            The attack pattern T1557 is detected using DET0296 (Detect Adversary-in-the-Middle via Network and Configuration Anomalies) which has the following Windows analytics associated:
+     - AN0823 described as: "Detects suspicious DNS/ARP poisoning attempts, unauthorized modifications to registry/network configuration, or abnormal TLS downgrade activity. Correlates changes in system configuration with subsequent unusual network flows or authentication events." with mutable elements:
+         . MonitoredRegistryPaths: Specific network stack and DNS registry keys that vary by enterprise configuration.
+         . DowngradeCipherList: List of weak/legacy ciphers tuned per environment for TLS downgrade detection.
+         . TimeWindow: Correlation period between config changes and abnormal network connections.
+
+
+With the following vulnerabilities:
+
+- CVE-2023-3519: Unauthenticated remote code execution
+  Attack vector: NETWORK; attack complexity: LOW; privileges required: NONE; user interaction: NONE
+  Impact: HIGH on confidentiality, HIGH on integrity, HIGH on availability
+
+- CVE-2023-48788: A improper neutralization of special elements used in an sql command ('sql injection') in Fortinet FortiClientEMS version 7.2.0 through 7.2.2, FortiClientEMS 7.0.1 through 7.0.10 allows attacker to execute unauthorized code or commands via specially crafted packets.
+  Attack vector: NETWORK; attack complexity: LOW; privileges required: NONE; user interaction: NONE
+  Impact: HIGH on confidentiality, HIGH on integrity, HIGH on availability
+
+- CVE-2024-57727: SimpleHelp remote support software v5.5.7 and before is vulnerable to multiple path traversal vulnerabilities that enable unauthenticated remote attackers to download arbitrary files from the SimpleHelp host via crafted HTTP requests. These files include server configuration files containing various secrets and hashed user passwords.
+  Attack vector: NETWORK; attack complexity: LOW; privileges required: NONE; user interaction: NONE
+  Impact: HIGH on confidentiality, NONE on integrity, NONE on availability
+
+- CVE-2025-5777: Insufficient input validation leading to memory overread when the NetScaler is configured as a Gateway (VPN virtual server, ICA Proxy, CVPN, RDP Proxy) OR AAA virtual server
+  Attack vector: NETWORK; attack complexity: LOW; privileges required: NONE; user interaction: NONE
+  Impact: HIGH on confidentiality, NONE on integrity, NONE on availability
+
+
+The attack patterns are monitored using these Windows security events:
+
+Event 4656 (subcategory File System:
+	- Summary: A handle to an object was requested.
+			
+
+Event 4656 (subcategory Kernel Object:
+	- Summary: A handle to an object was requested.
+			
+
+Event 4656 (subcategory Registry:
+	- Summary: A handle to an object was requested.
+			
+
+Event 4657 (subcategory Registry:
+	- Summary: A registry value was modified.
+			
+
+Event 4663 (subcategory File System:
+	- Summary: An attempt was made to access an object.
+			
+
+Event 4663 (subcategory Kernel Object:
+	- Summary: An attempt was made to access an object.
+			
+
+Event 4663 (subcategory Registry:
+	- Summary: An attempt was made to access an object.
+			
+
+Event 4670 (subcategory File System:
+	- Summary: Permissions on an object were changed.
+			
+
+Event 4670 (subcategory Registry:
+	- Summary: Permissions on an object were changed.
+			
+
+
+These events are only generated if a System Access Control List (SACL) is defined.
+Use the standard windows file system paths and registry paths.
+
+Task:
+Select which paths should receive a SACL audit rule so that the events above are generated
+for this attack pattern. Paths must be in the layout above or be descendants of a listed
+directory. Prefer the narrowest path that captures the behaviour.
+
+Allowed values (use ONLY these):
+- identity: Everyone | Authenticated Users | Users | Administrators | SYSTEM
+- fileSystemRights (individual rights only, no composites): ReadData, WriteData, AppendData, ReadExtendedAttributes, WriteExtendedAttributes, ExecuteFile, DeleteSubdirectoriesAndFiles, ReadAttributes, WriteAttributes, Delete, ReadPermissions, ChangePermissions, TakeOwnership
+- inheritanceFlags: ContainerInherit | ObjectInherit (both, one, or empty for the object only)
+- propagationFlags: None | NoPropagateInherit | InheritOnly
+- auditFlags: Success | Failure (one or both)
+
+Rules:
+- Choose rights that match the attack behaviour (e.g. WriteData/AppendData for file
+  modification), not broad access.
+- ContainerInherit+ObjectInherit with propagationFlags=None applies to the folder, its
+  subfolders and files. InheritOnly excludes the folder itself.
+
+Return a JSON array following the provided schema.
+		

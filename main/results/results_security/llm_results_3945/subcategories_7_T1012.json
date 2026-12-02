@@ -1,0 +1,20 @@
+{
+    "fileRules":
+    [],
+    "registryRules":
+    [
+        {
+            "path": "HKLM:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion",
+            "rights":
+            [
+                "QueryValues"
+            ],
+            "inheritanceFlags":
+            [],
+            "propagationFlags":
+            [],
+            "justification": "Auditing QueryValues on this key captures registry queries for OS version, build number, and other system configuration data that the Gh0st RAT may read for environmental discovery, which is the behavior described by ATT&CK technique T1012.",
+            "derivation": "Derived from ATT&CK technique T1012 (Query Registry) and detection guidance AN0589, which recommends focusing on HKLM\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion for environment discovery."
+        }
+    ]
+}

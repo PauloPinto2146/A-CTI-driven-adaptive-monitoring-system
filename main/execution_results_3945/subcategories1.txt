@@ -1,0 +1,54 @@
+{
+  "fileRules": [
+    {
+      "path": "C:\\Windows\\System32",
+      "identity": "Administrators",
+      "rights": ["ReadData", "ReadAttributes", "ReadExtendedAttributes", "ReadPermissions"],
+      "inheritanceFlags": ["ContainerInherit", "ObjectInherit"],
+      "propagationFlags": "None",
+      "auditFlags": ["Success", "Failure"]
+    },
+    {
+      "path": "C:\\Windows\\SysWOW64",
+      "identity": "Administrators",
+      "rights": ["ReadData", "ReadAttributes", "ReadExtendedAttributes", "ReadPermissions"],
+      "inheritanceFlags": ["ContainerInherit", "ObjectInherit"],
+      "propagationFlags": "None",
+      "auditFlags": ["Success", "Failure"]
+    },
+    {
+      "path": "C:\\Program Files",
+      "identity": "Administrators",
+      "rights": ["ReadData", "ReadAttributes", "ReadExtendedAttributes", "ReadPermissions"],
+      "inheritanceFlags": ["ContainerInherit", "ObjectInherit"],
+      "propagationFlags": "None",
+      "auditFlags": ["Success", "Failure"]
+    }
+  ],
+  "registryRules": [
+    {
+      "path": "HKLM:\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Run",
+      "identity": "Administrators",
+      "rights": ["SetValue", "CreateSubKey", "Delete", "ChangePermissions"],
+      "inheritanceFlags": ["ContainerInherit"],
+      "propagationFlags": "None",
+      "auditFlags": ["Success", "Failure"]
+    },
+    {
+      "path": "HKLM:\\SYSTEM\\CurrentControlSet\\Services",
+      "identity": "Administrators",
+      "rights": ["SetValue", "CreateSubKey", "Delete", "ChangePermissions"],
+      "inheritanceFlags": ["ContainerInherit"],
+      "propagationFlags": "None",
+      "auditFlags": ["Success", "Failure"]
+    },
+    {
+      "path": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Run",
+      "identity": "Administrators",
+      "rights": ["SetValue", "CreateSubKey", "Delete", "ChangePermissions"],
+      "inheritanceFlags": ["ContainerInherit"],
+      "propagationFlags": "None",
+      "auditFlags": ["Success", "Failure"]
+    }
+  ]
+}

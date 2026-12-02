@@ -1,0 +1,24 @@
+{
+    "fileRules":
+    [
+        {
+            "path": "C:\\Windows\\Temp",
+            "rights":
+            [
+                "Delete",
+                "DeleteSubdirectoriesAndFiles"
+            ],
+            "inheritanceFlags":
+            [
+                "ContainerInherit",
+                "ObjectInherit"
+            ],
+            "propagationFlags":
+            [],
+            "justification": "The loader drops encrypted payloads (adware and Gh0st RAT DLL) into the system temporary directory before executing them via rundll32.exe. Auditing Delete rights on this directory (including child files) will generate 4656, 4663, and 4670 events when the malware deletes the dropped payloads to hide its artifacts.",
+            "derivation": "Derived from threat report describing payload drops from the loader’s resource section and subsequent deletion to cover tracks."
+        }
+    ],
+    "registryRules":
+    []
+}

@@ -205,3 +205,249 @@ Output ONLY the corrected XML. No markdown fences, no explanations.
 
 	
 	return retry_prompt	
+
+# ----------------------------------------------
+# ---------- Security prompt building ----------
+# ----------------------------------------------
+
+
+def parse_security_context(security_context):
+
+	res_entries = {}
+
+	with open("security_context\\SACL_context.json", "r") as f:
+		sacl_context = json.load(f)
+
+	sacl_subcategories = sacl_context.get("SACL")
+
+	for ap_id, entry in security_context.items():
+		for e in entry:
+			if e.get("subcategory") in sacl_subcategories:
+				if res_entries.get(ap_id):
+					res_entries[ap_id].append(e)
+				else:
+					res_entries[ap_id] = [e]
+
+	return res_entries
+
+def structure_context(context):
+
+	with open("security_context\\subcategories.json", "r", encoding="utf-8") as f:
+		subcategories_json = json.load(f)
+
+	security_context = context.get("security_categories")
+	attack_pattern_context = context.get("attack_pattern_context", [])
+
+	res = {}
+	
+
+	# Not every subcategory needs SACL, so, filter only the ones that really need
+	parsed_security_context = parse_security_context(security_context)
+
+	for ap_id, event_ids in parsed_security_context.items():
+		file_system_flag = False
+		registry_flag = False
+
+		attack_pattern_context_string = ""
+		attack_pattern_context_string += attack_pattern_context.get(ap_id)
+
+		security_context_string = ""
+		for event_entry in event_ids:
+			security_context_string += f"""
+Event {event_entry.get("id")} (subcategory {event_entry.get("subcategory")}:
+	- Summary: {event_entry.get("summary")}
+			\n"""
+			if event_entry.get("subcategory") == "File System":
+				file_system_flag = True
+			if event_entry.get("subcategory") == "Registry":
+				registry_flag = True
+		
+		res[ap_id] = {
+			"attack_pattern_context_string": attack_pattern_context_string,
+			"security_context_string": security_context_string,
+			"file_system_flag": file_system_flag,
+			"registry_flag": registry_flag
+		}
+
+	return res
+
+
+AUDIT = {"type": "array", "items": {"type": "string", "enum": ["Success","Failure"]}, "minItems": 1}
+PROP  = {"type": "string", "enum": ["NoPropagateInherit","InheritOnly"]}
+INH = {"type": "string", "enum": ["ContainerInherit","ObjectInherit"]}
+
+
+FS_RIGHTS = ["ListDirectory","ReadData","CreateFiles", "WriteData","AppendData", "CreateDirectories",
+			"ReadExtendedAttributes", "WriteExtendedAttributes","ExecuteFile","Traverse", 
+			"DeleteSubdirectoriesAndFiles","ReadAttributes","WriteAttributes","Delete",
+			"ReadPermissions", "ReadAndExecute", "Modify", "ChangePermissions","TakeOwnership",
+			"Synchronize", "FullControl"]
+
+REG_RIGHTS = ["QueryValues","SetValue","CreateSubKey","EnumerateSubKeys",
+			"Notify","CreateLink","Delete","ReadPermissions", "WriteKey",
+			"ExecuteKey", "ReadKey", "ChangePermissions", "TakeOwnership", "FullControl"]
+
+def rule_schema(rights):
+    return {
+        "type": "array",
+        "items": {
+            "type": "object",
+            "properties": {
+                "path": {"type": "string"},
+                "rights": {"type": "array", "items": {"type": "string", "enum": rights}, "minItems": 1},
+                "inheritanceFlags": {"type": "array", "items": INH},
+                "propagationFlags": {"type": "array", "items": PROP},
+                "justification": {"type": "string"},
+                "derivation": {"type": "string", "enum": ["attack_pattern", "threat_description", "vulnerability"]}
+            },
+            "required": ["path","rights","inheritanceFlags","propagationFlags", "justification", "derivation"],
+            "additionalProperties": False,
+        },
+    }
+
+def build_schema(file_system_flag, registry_flag):
+    props = {}
+    if file_system_flag:
+        props["fileRules"] = rule_schema(FS_RIGHTS)
+    if registry_flag:
+        props["registryRules"] = rule_schema(REG_RIGHTS)
+    return {
+        "type": "object",
+        "properties": props,
+        "required": list(props),
+        "additionalProperties": False,
+    }
+
+def security_subcategories_prompts(context):
+	res = []
+
+	threat_description = context.get("threat_description")
+	vul_context = context.get("vul_context", [])
+
+	llm_context = structure_context(context)
+
+	prompts = []
+	schemas = []
+
+	for ap_id, entry in llm_context.items():
+
+		fs  = entry.get("file_system_flag")
+		reg = entry.get("registry_flag")
+
+		allowed = f"""Allowed values (use ONLY these):
+	- propagationFlags: None | NoPropagateInherit (Specifies that the access control entry is not propagated to child objects.) | InheritOnly (Specifies that the access control entry is propagated only to child objects. This includes both container and leaf child objects.)
+	"""
+
+		fs_block = ""
+		if fs:
+			fs_block = f"""
+	fileRules (file system paths; follow the common standard windows paths):
+	- "path" MUST contain the file of directory path. Do not use "key" as the field name.
+	- rights (individual rights only, no composites): {", ".join(FS_RIGHTS)}
+	- inheritanceFlags: None (The access control entry is not inherited by child objects.) | ContainerInherit (The access control entry is inherited by child container objects.) | ObjectInherit (The access control entry is inherited by child leaf objects.)
+	"""
+
+		reg_block = ""
+		if reg:
+			reg_block = f"""
+	registryRules (PowerShell provider format, e.g. HKLM:\\SYSTEM\\CurrentControlSet\\Services\\Tcpip\\Parameters;
+any standard Windows registry key):
+	- "path" MUST contain the registry key path. Do not use "key" as the field name.
+	- rights (individual rights only): {", ".join(REG_RIGHTS)}
+	- inheritanceFlags: None (The access control entry is not inherited by child objects.) | ContainerInherit (The access control entry is inherited by child container objects.) | ObjectInherit (The access control entry is inherited by child leaf objects.)
+	"""
+
+		outputs = " and ".join(k for k, on in (("fileRules", fs), ("registryRules", reg)) if on)
+
+		prompt = f"""
+A threat report exposes:
+{threat_description}
+
+With the following attack pattern:
+{entry.get("attack_pattern_context_string")}
+
+With the following vulnerabilities:
+{vul_context}
+
+How to use the context:
+- The attack pattern defines WHICH behavior the rules must be able to detect.
+- The threat report describes a whole campaign; this attack pattern is only one of the
+  behaviours in it. Use the report only for details of THIS behaviour (paths, keys,
+  tools). Ignore the parts about other behaviours.
+- The vulnerabilities are background on how the threat may gain initial access. Do not
+  derive rules from them unless they name a file or registry location on the monitored
+  host.
+- Only add a rule if it is supported by the attack pattern or by the report.
+
+The attack pattern {ap_id} is monitored using these Windows security events:
+{entry.get("security_context_string")}
+
+These events are only generated if a System Access Control List (SACL) is defined.
+
+Task:
+Select which objects should receive a SACL audit rule so that the events above are generated
+for this attack pattern. Prefer the narrowest path that captures the behaviour.
+Return a JSON object with the keys: {outputs}.
+
+{allowed}
+{fs_block}{reg_block}
+EVIDENCE AND DISCRIMINATION RULES:
+1. A relevant object is not enough. The object must be specific enough that an audit
+   event would distinguish the malicious behaviour from normal system activity.
+2. Do not audit execution of built-in Windows binaries unless the report identifies a
+   specific malicious modification, replacement, side-loading path or unusual execution
+   context.
+3. Do not audit read access to widely used Windows registry keys unless the report
+   identifies a highly specific and unusual key.
+4. For a technique whose primary observable behaviour is process, API, token or command
+   activity, return empty SACL rules unless the report identifies a concrete file or
+   registry object directly used by that behaviour.
+5. Separate persistence from the technique being audited. Do not add Run, Services or
+   TaskCache rules merely because the malware campaign has persistence.
+
+For every rule, include:
+- "inheritanceFlags" and "propagationFlags" that MUST be JSON arrays of strings (use [] for none), never a string.
+- "justification": a concise explanation of why this exact object and access right
+  will generate an event relevant to the attack pattern.
+- "derivation": if the rule if derived from the threat description, vulnerabilities or technique referenced.
+	"""
+		with open(f"results\\results_security\\security_prompt{ap_id}.txt", "w", encoding="utf-8") as f:
+			f.write(prompt)
+
+		res.append({"ap_id": ap_id, "prompt": prompt, "schema": build_schema(entry["file_system_flag"], entry["registry_flag"])})
+
+		print(f"Built prompt for {ap_id}")
+
+	return res
+
+def build_security_retry_pormpt(bool_res, res, reason):
+	if not bool_res:
+		return f"""The JSON below was generated for a SACL audit-rule selection task but failed validation.
+
+Validation error:
+{reason}
+
+Invalid output:
+{res}
+
+Required format (only these two top-level keys):
+{{"fileRules": [...], "registryRules": [...]}}
+
+Each rule has exactly these keys:
+"path" (string), "rights" (array of strings), "inheritanceFlags" (array of strings),
+"propagationFlags" (array of strings), "justification" (string), "derivation" (string).
+Use [] for "no flags". Never use a string where an array is required.
+
+Allowed values:
+- fileRules rights: {FS_RIGHTS}
+- registryRules rights: {REG_RIGHTS}
+- inheritanceFlags: {INH}
+- propagationFlags: {PROP}
+
+Fix ONLY what is needed to resolve the error. Do not add, remove or reorder rules, and do not
+change paths, justifications or derivations. Do not reconsider whether the rules are appropriate.
+If a value is invalid, replace it with the closest allowed value with the same meaning.
+
+Return only the corrected JSON object, with no markdown fences and no commentary."""
+	else:
+		return ""

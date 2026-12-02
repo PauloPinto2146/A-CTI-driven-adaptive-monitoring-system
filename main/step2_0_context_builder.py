@@ -22,161 +22,174 @@ def load_object(folder, stix_id):
 
 # ======================================================================================
 
-def attackPattern_to_analytics(attack_pattern_ids, attack_pattern_names, json_dump = False): 
 
-    total_analytics = {}
+def get_attack_pattern_name(attack_pattern_id):
+    attack_pattern_directory = '..\\enterprise-attack\\attack-pattern'
+    attack_pattern_file = attack_pattern_directory + f"\\{attack_pattern_id}.json"
 
-    load_dotenv()
-    PASTA_ATTACK = os.getenv("ATTACK_DIR")
-    PASTA_REL = os.getenv("REL_DIR")
-    PASTA_ANALYTIC = os.getenv("ANALYTIC_DIR")
-    PASTA_DETECTION_STRATEGY = os.getenv("DETECTION_STRATEGY_DIR")
-    PASTA_DATA_COMPONENT = os.getenv("DATA_COMPONENT_DIR")
+    with open(attack_pattern_file, "r") as f:
+        content = json.load(f)
+
+    for o in content.get("objects"):
+        external_references = o.get("external_references")
+        for e in external_references:
+            if e.get("external_id"):
+                attack_pattern_name = e.get("external_id")
+                break
+
+    return attack_pattern_name
+
+# ======================================================================================
+
+def dedup(data_components):
+    cleaned = {}
+    for ap, entries in data_components.items():
+        seen, lst = set(), []
+        for d in entries:
+            key = (d.get("name"), d.get("channel"))
+            if key not in seen:
+                seen.add(key)
+                lst.append(d)
+        cleaned[ap] = lst
+    return cleaned
+
+def attackPattern_to_dataComponents(attack_pattern_ids):
+
+    data_components = {}
+
+    rel_directory = '..\\enterprise-attack\\relationship'
+    analytic_directory = '..\\enterprise-attack\\x-mitre-analytic'
+    detection_strategy_directory = '..\\enterprise-attack\\x-mitre-detection-strategy'
+    data_component_directory = '..\\enterprise-attack\\x-mitre-data-component'
     i = 1
-    print("Going to extract attack pattern info of:")
-    for api in attack_pattern_ids:
-        print(api)
-
     for attack_pattern_id in attack_pattern_ids:
 
+        attack_pattern_name = get_attack_pattern_name(attack_pattern_id)
+
         print("==============================")
-        print(f"Analysing {attack_pattern_id} ({i}/{len(attack_pattern_ids)})")
+        print(f"Analysing {attack_pattern_id}-{attack_pattern_name} ({i}/{len(attack_pattern_ids)})")
         print("==============================")
-        i+=1
+        i += 1
+
         found = False
-        # Find attack pattern file 
-        if load_object(PASTA_ATTACK, attack_pattern_id) is None:
-            print(f"Attack pattern {attack_pattern_id} not found, skipping")
-            continue
 
         # Find "detects" relationships with the attack pattern 
         detections_strategies = [] 
-        print(f"Going to find \"detects\" relationships. Analysing {len(os.listdir(PASTA_REL))} files")
-        for ficheiro in os.listdir(PASTA_REL): 
-            if ficheiro.endswith(".json"): 
-                caminho_completo = os.path.join(PASTA_REL, ficheiro) 
-                try: 
-                    with open(caminho_completo, "r", encoding="utf-8") as f: 
-                        data = json.load(f) 
-                        objetos = data.get("objects", []) 
-                        for obj in objetos: 
-                            if obj.get("type") == "relationship": 
-                                rel_type = obj.get("relationship_type", "") 
-                                source = obj.get("source_ref") 
-                                target = obj.get("target_ref") 
-                                # rel_id = obj.get("id") 
-                                if rel_type == "detects": 
-                                    if target == attack_pattern_id: 
-                                        print("Found relationship: ", obj.get("id"))
-                                        detections_strategies.append(source)
-                except Exception as e: 
-                    print(f"Erro ao processar {ficheiro}: {e}") 
-        analytics = []
-        print(f"Going to find detection strategies. Analysing {len(os.listdir(PASTA_DETECTION_STRATEGY))} files")
-        for ficheiro in os.listdir(PASTA_DETECTION_STRATEGY): 
-            if ficheiro.endswith(".json"): 
-                caminho_completo = os.path.join(PASTA_DETECTION_STRATEGY, ficheiro) 
-                try: 
-                    with open(caminho_completo, "r", encoding="utf-8") as f: 
-                        data = json.load(f) 
-                        objetos = data.get("objects", []) 
-                        for obj in objetos: 
-                            if obj.get("type") == "x-mitre-detection-strategy":
-                                if obj.get("id") in detections_strategies:
-                                    analytics_from_ds = obj.get("x_mitre_analytic_refs", [])
-                                    for analytic_ref in analytics_from_ds:
-                                        if analytic_ref not in detections_strategies:
-                                            if analytic_ref not in analytics:
-                                                analytics.append(analytic_ref)
-                except Exception as e: 
-                    print(f"Erro ao processar {ficheiro}: {e}") 
-
-        print(f"Going to find analytics. Analysing {len(os.listdir(PASTA_ANALYTIC))} files")
-        analysed_analytics = []
-        for ficheiro in os.listdir(PASTA_ANALYTIC): 
-            if ficheiro.endswith(".json"): 
-                caminho_completo = os.path.join(PASTA_ANALYTIC, ficheiro) 
-                try: 
-                    with open(caminho_completo, "r", encoding="utf-8") as f: 
-                        data = json.load(f) 
-                        objetos = data.get("objects", []) 
-                        for obj in objetos: 
-                            if obj.get("type") == "x-mitre-analytic":
-                                obj_id = obj.get("id")
-                                if obj_id in analytics and obj_id not in analysed_analytics:
-                                    log_sources = obj.get("x_mitre_log_source_references", [])
-                                    for log_source in log_sources:
-                                        if log_source.get("x_mitre_data_component_ref") not in total_analytics:
-                                            if "Sysmon" in log_source.get("name"):
-                                                total_analytics[log_source.get("x_mitre_data_component_ref")] = {
-                                                    "name": log_source.get("name"),
-                                                    "channel": log_source.get("channel"),
-                                                    "id": log_source.get("x_mitre_data_component_ref")
-                                                }
-                                                print("added: ", log_source.get("channel"))
-                                    analysed_analytics.append(obj.get("id"))
-                except Exception as e: 
-                    print(f"Erro ao processar {ficheiro}: {e}") 
-    
-    # Take the "name" for each data component
-    print(f"Ended data search. Organizing it now.")
-    for log in total_analytics:
-        data_component_id = total_analytics[log]['id']
-        for ficheiro in os.listdir(PASTA_DATA_COMPONENT): 
-            if ficheiro.endswith(".json"): 
-                caminho_completo = os.path.join(PASTA_DATA_COMPONENT, ficheiro) 
-                try: 
-                    with open(caminho_completo, "r", encoding="utf-8") as f: 
-                        data = json.load(f) 
-                        objetos = data.get("objects", []) 
-                        for obj in objetos: 
-                            if obj.get("type") == "x-mitre-data-component":
-                                if obj.get("id") == data_component_id:
-                                    total_analytics[log]['data-component-name'] = obj.get("name")
-                except Exception as e: 
-                    print(f"Erro ao processar {ficheiro}: {e}")
-
-    # Order total_analytics by name
-    total_analytics = dict(sorted(total_analytics.items(), key=lambda item: item[1]['name']))
+        print(f"Going to find \"detects\" relationships. Analysing {len(os.listdir(rel_directory))} files")
         
+        for ficheiro in os.scandir(rel_directory): 
+            try: 
+                with open(ficheiro, "r", encoding="utf-8") as f: 
+                    data = json.load(f) 
+                    objetos = data.get("objects", []) 
+                    for obj in objetos: 
+                        if obj.get("type") == "relationship": 
+                            rel_type = obj.get("relationship_type", "") 
+                            source = obj.get("source_ref") 
+                            target = obj.get("target_ref") 
+                            # rel_id = obj.get("id") 
+                            if rel_type == "detects": 
+                                if target == attack_pattern_id: 
+                                    print("Found relationship: ", obj.get("id"))
+                                    detections_strategies.append(source)
+            except Exception as e: 
+                print(f"Erro ao processar {ficheiro}: {e}") 
+        print(detections_strategies)
+        analytics = []
+        print(f"Going to find detection strategies. Analysing {len(os.listdir(detection_strategy_directory))} files")
+        for ficheiro in os.scandir(detection_strategy_directory): 
+            try: 
+                with open(ficheiro, "r", encoding="utf-8") as f: 
+                    data = json.load(f) 
+                    objetos = data.get("objects", []) 
+                    for obj in objetos: 
+                        if obj.get("type") == "x-mitre-detection-strategy":
+                            if obj.get("id") in detections_strategies:
+                                analytics_from_ds = obj.get("x_mitre_analytic_refs", [])
+                                for analytic_ref in analytics_from_ds:
+                                    if analytic_ref not in detections_strategies:
+                                        if analytic_ref not in analytics:
+                                            analytics.append(analytic_ref)
+            except Exception as e: 
+                print(f"Erro ao processar {ficheiro}: {e}") 
 
-    data = [
-                {
-                    "name": log['name'],
-                    "channel": log['channel'],
-                    "id": log['id'],
-                    "data-component-name": log['data-component-name']
-                }
-                for log in total_analytics.values()
-            ]
+        print(f"Going to find analytics. Analysing {len(os.listdir(analytic_directory))} files")
+        analysed_analytics = []
+        data_components_ids = []
+        for ficheiro in os.scandir(analytic_directory): 
+            try: 
+                with open(ficheiro, "r", encoding="utf-8") as f: 
+                    data = json.load(f) 
+                    objetos = data.get("objects", []) 
+                    for obj in objetos: 
+                        if obj.get("type") == "x-mitre-analytic":
+                            obj_id = obj.get("id")
+                            if obj_id in analytics and obj_id not in analysed_analytics:
+                                log_sources = obj.get("x_mitre_log_source_references", [])
+                                for log_source in log_sources:
+                                    if log_source.get("x_mitre_data_component_ref") not in data_components_ids:
+                                        if log_source.get("name") == "WinEventLog:Sysmon" or log_source.get("name") == "WinEventLog:Security":
+                                            data_components_ids.append(log_source.get("x_mitre_data_component_ref"))
+                                analysed_analytics.append(obj.get("id"))
+            except Exception as e: 
+                print(f"Erro ao processar {ficheiro}: {e}") 
 
-    if json_dump:
-        with open(f"analytics_output_{attack_pattern_names}.json", "w", encoding="utf-8") as f:
-            if not total_analytics:
-                json.dump([], f, indent=4)
-            else:
-                json.dump(data, f, indent=4)
-    print(data)
-    return data
+        for data_component_id in data_components_ids:
+            try:
+                with open(f"..\\enterprise-attack\\x-mitre-data-component\\{data_component_id}.json", "r", encoding="utf-8") as f:
+                    data = json.load(f)
+                for obj in data.get("objects", []):
+                    if obj.get("type") == "x-mitre-data-component":
+                        for log_source in obj.get("x_mitre_log_sources", []):
+                            if log_source.get("name") in ("WinEventLog:Sysmon", "WinEventLog:Security"):
+                                channel = log_source.get("channel") or ""
+                                if channel.startswith("EventCode"):
+                                    entries = data_components.setdefault(attack_pattern_name, [])
+                                    if log_source not in entries:
+                                        entries.append(log_source)
+                                        print("added: ", channel)
+            except Exception as e: 
+                print(f"Erro ao processar {ficheiro}: {e}") 
+        print("data_components = ", data_components)
+    return dedup(data_components)
 
 
 # ======================================================================================
 
-def get_SysmonIDs(attack_patterns_ids, attack_patterns_names):
-    res = []
+def get_Sysmon_Security_IDs(attack_patterns_ids, attack_patterns_names):
+    res_sysmon = []
+    res_security = {}
     
-    analytic_data = attackPattern_to_analytics(attack_patterns_ids, attack_patterns_names)
+    analytic_data = attackPattern_to_dataComponents(attack_patterns_ids)
     
-    for a in analytic_data:
+    i = 0
+    l = len(analytic_data)
+    for ap_id, entries in analytic_data.items():
+        i+=1
+        print(f"{i} / {l}")
+
+        res_security[ap_id] = []
         
-        if a.get("name") == "WinEventLog:Sysmon":
-            eventCodes_string = a.get("channel")[10:]
-            eventCodes = eventCodes_string.split(",")
-            eventCodes_int = []
-            for e in sorted(eventCodes):
-                eventCodes_int.append(int(e))
-            res.extend(eventCodes_int)
-    return list(set(sorted(res)))
+        for e in entries:
+            if e.get("name") == "WinEventLog:Sysmon":
+                eventCodes_string = e.get("channel")[10:]
+                eventCodes = eventCodes_string.split(",")
+                eventCodes_int = []
+                for eventCode in sorted(eventCodes):
+                    eventCodes_int.append(int(eventCode))
+                res_sysmon.extend(eventCodes_int)
+
+            if e.get("name") == "WinEventLog:Security":
+                eventCodes_string = e.get("channel").replace("EventCode=", "")
+                eventCodes = eventCodes_string.split(",")
+                eventCodes_int = []
+                for eventCode in sorted(eventCodes):
+                    eventCodes_int.append(int(eventCode))
+                res_security[ap_id] = res_security[ap_id] + eventCodes_int
+        res_security[ap_id] = sorted(set(res_security[ap_id]))
+
+    return sorted(set(res_sysmon)), res_security
+
 # ========================================================================================================================================================================================================================================================================
 
 
@@ -260,6 +273,43 @@ def select_iocs(ioc_dict, sysmon_id, chosen_hash_algorithm):
                 res.append(selected_ioc)
 
     return res
+
+# ========================================================================================================================================================================================================================================================================
+
+def map_ids_to_subcategories(security_entry):
+    
+    with open(f"security_context\\eventIds.json", "r") as f:
+        events = json.load(f)
+
+    with open(f"security_context\\subcategories_guids.json", "r") as f:
+        subcategories_guid = json.load(f)
+
+    res = {}
+
+    for ap_id, security_ids in security_entry.items():
+        res[ap_id] = []
+        for event in events:
+            for security_id in security_ids:
+                if security_id == event.get("id"):
+                    if event.get("subcategory"):
+                        if event.get("type"):
+                            types = event.get("type").split(",")
+                            subcategories = event.get("subcategory").split(",")
+                            for s in subcategories:
+                                res[ap_id].append({
+                                    "id": security_id,
+                                    "subcategory": s,
+                                    "type": types,
+                                    "summary": event.get("summary"),
+                                    "GUID": subcategories_guid.get(s)
+                                })
+
+    with open(f"security_context\\res.json", "w") as f:
+        json.dump(res, f)
+
+    return res
+
+
 # ========================================================================================================================================================================================================================================================================
 
 def build_context_dict(ioc_extraction):
@@ -269,30 +319,163 @@ def build_context_dict(ioc_extraction):
     print("cves = ", cves)
 
     attack_pattern_dict = ioc_extraction["attack_pattern_dict"]
-    sysmon_ids = get_SysmonIDs(attack_pattern_dict["attack_patterns_ids"], attack_pattern_dict["attack_patterns_names"])
+    sysmon_ids, security_context_entry = get_Sysmon_Security_IDs(attack_pattern_dict["attack_patterns_ids"], attack_pattern_dict["attack_patterns_names"])
+
     context_dict = {}
 
+    sysmon_ids = [0] + sysmon_ids
+
+    security_categories = map_ids_to_subcategories(security_context_entry)
+    
     for sysmon_id in sysmon_ids:
         print(" ====================================================")
         print(f"Getting context data for sysmon ID {sysmon_id}...\n")
 
         	# 2.2 Build attack pattern context (this one depends which sysmon event we are talking about)
-        ap_names, ap_context = create_attack_pattern_context(ioc_extraction["attack_pattern_dict"]["attack_patterns_ids"], sysmon_id, "Windows")
+        ap_context = create_attack_pattern_context(ioc_extraction["attack_pattern_dict"]["attack_patterns_ids"], sysmon_id, "Windows")
 
         hash_algorithm_to_consider = choose_hash_algorithm(ioc_extraction["hash_algorithms"])
 
         	# 2.3 Build the dictionary
         context_dict[sysmon_id] = {}
         context_dict[sysmon_id]["attack_pattern_context"] = ap_context
-        context_dict[sysmon_id]["attack_pattern_names"] = ap_names
         context_dict[sysmon_id]["ioc_array"] = select_iocs(ioc_extraction["ioc_dict"], sysmon_id, hash_algorithm_to_consider)
         context_dict[sysmon_id]["vul_context"] = vulnerability_context
         context_dict[sysmon_id]["cves"] = cves
         context_dict[sysmon_id]["threat_description"] = ioc_extraction["threat_description"]
+        if sysmon_id == 0:
+            context_dict[sysmon_id]["security_ids"] = security_context_entry
+            context_dict[sysmon_id]["security_categories"] = security_categories
         print(" ====================================================")
 
     context_dict["sysmon_hash_algorithms_to_consider"] = hash_algorithm_to_consider
 
+
     return context_dict
 
 # ========================================================================================================================================================================================================================================================================
+
+if __name__ == "__main__":
+    #print(attackPattern_to_dataComponents(["attack-pattern--02c5abff-30bf-4703-ab92-1f6072fae939"]))
+    #print(get_attack_pattern_name("attack-pattern--0042a9f5-f053-4769-b3ef-9ad018dfa298"))
+    print(map_ids_to_subcategories({
+            "T1033": [
+                4688
+            ],
+            "T1218.011": [
+                3033,
+                3063,
+                4688,
+                5156,
+                5157
+            ],
+            "T1056.001": [
+                4656,
+                4657,
+                4663,
+                4670
+            ],
+            "T1071.004": [
+                5156,
+                5157
+            ],
+            "T1543.003": [
+                4656,
+                4657,
+                4663,
+                4670,
+                4688,
+                4697
+            ],
+            "T1082": [
+                4656,
+                4657,
+                4663,
+                4670,
+                4688
+            ],
+            "T1140": [
+                4656,
+                4663,
+                4670,
+                4688
+            ],
+            "T1036": [
+                4688
+            ],
+            "T1021": [
+                4624,
+                4648,
+                4688,
+                5156,
+                5157
+            ],
+            "T1112": [
+                4656,
+                4657,
+                4663,
+                4670,
+                4688
+            ],
+            "T1016": [
+                4688
+            ],
+            "T1547.001": [
+                4656,
+                4657,
+                4663,
+                4670,
+                4688
+            ],
+            "T1027": [
+                4688
+            ],
+            "T1012": [
+                4656,
+                4657,
+                4663,
+                4670,
+                4688
+            ],
+            "T1059.003": [
+                3033,
+                3063,
+                4688
+            ],
+            "T1070.004": [
+                4656,
+                4663,
+                4670
+            ],
+            "T1134": [
+                4624,
+                4625,
+                4634,
+                4656,
+                4663,
+                4670,
+                4672,
+                4688,
+                4739,
+                4768,
+                4769,
+                4770,
+                4771,
+                4776,
+                4778,
+                4779,
+                4800,
+                4801,
+                5136,
+                5163
+            ],
+            "T1018": [
+                4688,
+                5156,
+                5157
+            ],
+            "T1102.001": [
+                5156,
+                5157
+            ]
+        }))

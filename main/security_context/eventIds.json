@@ -1,0 +1,3234 @@
+[
+    {
+        "id":  4608,
+        "summary":  "Windows is starting up.",
+        "category": "System",
+        "subcategory": "Security State Change",
+        "subcategory-GUID": "0CCE9210-69AE-11D9-BED3-505054503030",
+        "type": "S"
+    },
+    {
+        "id":  4609,
+        "summary":  "Windows is shutting down."
+    },
+    {
+        "id":  4610,
+        "summary":  "An authentication package has been loaded by the Local Security Authority.",
+        "category": "System",
+        "subcategory": "Security System Extension",
+        "subcategory-GUID": "0CCE9211-69AE-11D9-BED3-505054503030",
+        "type": "S"
+    },
+    {
+        "id":  4611,
+        "summary":  "A trusted logon process has been registered with the Local Security Authority.",
+        "category": "System",
+        "subcategory": "Security System Extension",
+        "subcategory-GUID": "0CCE9211-69AE-11D9-BED3-505054503030",
+        "type": "S"
+    },
+    {
+        "id":  4612,
+        "summary":  "Internal resources allocated for the queuing of audit messages have been exhausted, leading to the loss of some audits.",
+        "category": "System",
+        "subcategory": "System Integrity",
+        "subcategory-GUID": "0CCE9212-69AE-11D9-BED3-505054503030",
+        "type": "S"
+    },
+    {
+        "id":  4614,
+        "summary":  "A notification package has been loaded by the Security Account Manager.",
+        "category": "System",
+        "subcategory": "Security System Extension",
+        "subcategory-GUID": "0CCE9211-69AE-11D9-BED3-505054503030",
+        "type": "S"
+    },
+    {
+        "id":  4615,
+        "summary":  "Invalid use of LPC port.",
+        "category": "System",
+        "subcategory": "System Integrity",
+        "subcategory-GUID": "0CCE9212-69AE-11D9-BED3-505054503030",
+        "type": "S"
+    },
+    {
+        "id":  4616,
+        "summary":  "The system time was changed.",
+        "category": "System",
+        "subcategory": "Security State Change",
+        "subcategory-GUID": "0CCE9210-69AE-11D9-BED3-505054503030",
+        "type": "S"
+    },
+    {
+        "id":  4618,
+        "summary":  "A monitored security event pattern has occurred.",
+        "category": "System",
+        "subcategory": "System Integrity",
+        "subcategory-GUID": "0CCE9212-69AE-11D9-BED3-505054503030",
+        "type": "S"
+    },
+    {
+        "id":  4621,
+        "summary":  "Administrator recovered system from CrashOnAuditFail. Users who are not administrators will now be allowed to log on. Some auditable activity might not have been recorded.",
+        "category": "System",
+        "subcategory": "Security State Change",
+        "subcategory-GUID": "0CCE9210-69AE-11D9-BED3-505054503030",
+        "type": "S"
+    },
+    {
+        "id":  4622,
+        "summary":  "A security package has been loaded by the Local Security Authority.",
+        "category": "System",
+        "subcategory": "Security System Extension",
+        "subcategory-GUID": "0CCE9211-69AE-11D9-BED3-505054503030",
+        "type": "S"
+    },
+    {
+        "id":  4624,
+        "summary":  "An account was successfully logged on.",
+        "category": "Logon/Logoff",
+        "subcategory": "Logon",
+        "subcategory-GUID": "0CCE9215-69AE-11D9-BED3-505054503030",
+        "type": "S"
+    },
+    {
+        "id":  4625,
+        "summary":  "An account failed to log on.",
+        "category": "Logon/Logoff",
+        "subcategory": "Account Lockout,Logon",
+        "subcategory-GUID": "0CCE9217-69AE-11D9-BED3-505054503030,0CCE9215-69AE-11D9-BED3-505054503030",
+        "type": "F"
+    },
+    {
+        "id":  4626,
+        "summary":  "User / Device claims information.",
+        "category": "Logon/Logoff",
+        "subcategory": "User / Device Claims",
+        "subcategory-GUID": "0CCE9247-69AE-11D9-BED3-505054503030",
+        "type": "S"
+    },
+    {
+        "id":  4627,
+        "summary":  "Group membership information.",
+        "category": "Logon/Logoff",
+        "subcategory": "Group Membership",
+        "subcategory-GUID": "0CCE9249-69AE-11D9-BED3-505054503030",
+        "type": "S"
+    },
+    {
+        "id":  4628,
+        "summary":  "Windows Hello sign-in information."
+    },
+    {
+        "id":  4629,
+        "summary":  "Windows Hello sign-in failed."
+    },
+    {
+        "id":  4634,
+        "summary":  "An account was logged off.",
+        "category": "Logon/Logoff",
+        "subcategory": "Logoff",
+        "subcategory-GUID": "0CCE9216-69AE-11D9-BED3-505054503030",
+        "type": "S"
+    },
+    {
+        "id":  4646,
+        "summary":  "%1",
+        "category": "Logon/Logoff",
+        "subcategory": "IPsec Main Mode",
+        "subcategory-GUID": "0CCE9218-69AE-11D9-BED3-505054503030",
+        "type": "S"
+    },
+    {
+        "id":  4647,
+        "summary":  "User initiated logoff:",
+        "category": "Logon/Logoff",
+        "subcategory": "Logoff",
+        "subcategory-GUID": "0CCE9216-69AE-11D9-BED3-505054503030",
+        "type": "S"
+    },
+    {
+        "id":  4648,
+        "summary":  "A logon was attempted using explicit credentials.",
+        "category": "Logon/Logoff",
+        "subcategory": "Logon",
+        "subcategory-GUID": "0CCE9215-69AE-11D9-BED3-505054503030",
+        "type": "S"
+    },
+    {
+        "id":  4649,
+        "summary":  "A replay attack was detected.",
+        "category": "Logon/Logoff",
+        "subcategory": "Other Logon/Logoff Events",
+        "subcategory-GUID": "0CCE921C-69AE-11D9-BED3-505054503030",
+        "type": "S"
+    },
+    {
+        "id":  4650,
+        "summary":  "An IPsec main mode security association was established. Extended mode was not enabled.  Certificate authentication was not used.",
+        "category": "Logon/Logoff",
+        "subcategory": "IPsec Main Mode",
+        "subcategory-GUID": "0CCE9218-69AE-11D9-BED3-505054503030",
+        "type": "S"
+    },
+    {
+        "id":  4651,
+        "summary":  "An IPsec main mode security association was established. Extended mode was not enabled.  A certificate was used for authentication.",
+        "category": "Logon/Logoff",
+        "subcategory": "IPsec Main Mode",
+        "subcategory-GUID": "0CCE9218-69AE-11D9-BED3-505054503030",
+        "type": "S"
+    },
+    {
+        "id":  4652,
+        "summary":  "An IPsec main mode negotiation failed.",
+        "category": "Logon/Logoff",
+        "subcategory": "IPsec Main Mode",
+        "subcategory-GUID": "0CCE9218-69AE-11D9-BED3-505054503030",
+        "type": "F"
+    },
+    {
+        "id":  4653,
+        "summary":  "An IPsec main mode negotiation failed.",
+        "category": "Logon/Logoff",
+        "subcategory": "IPsec Main Mode",
+        "subcategory-GUID": "0CCE9218-69AE-11D9-BED3-505054503030",
+        "type": "F"
+    },
+    {
+        "id":  4654,
+        "summary":  "An IPsec quick mode negotiation failed."
+    },
+    {
+        "id":  4655,
+        "summary":  "An IPsec main mode security association ended.",
+        "category": "Logon/Logoff",
+        "subcategory": "IPsec Main Mode",
+        "subcategory-GUID": "0CCE9218-69AE-11D9-BED3-505054503030",
+        "type": "S"
+    },
+    {
+        "id":  4656,
+        "summary":  "A handle to an object was requested.",
+        "category": "Object Access",
+        "subcategory": "File System,Kernel Object,Registry,Removable Storage",
+        "subcategory-GUID": "0CCE921D-69AE-11D9-BED3-505054503030,0CCE921F-69AE-11D9-BED3-505054503030,0CCE921E-69AE-11D9-BED3-505054503030,0CCE9245-69AE-11D9-BED3-505054503030",
+        "type": "S,F"
+    },
+    {
+        "id":  4657,
+        "summary":  "A registry value was modified.",
+        "category": "Object Access",
+        "subcategory": "Registry",
+        "subcategory-GUID": "0CCE921E-69AE-11D9-BED3-505054503030",
+        "type": "S"
+    },
+    {
+        "id":  4658,
+        "summary":  "The handle to an object was closed.",
+        "category": "Object Access",
+        "subcategory": "File System,Handle Manipulation,Kernel Object,Registry,Removable Storage",
+        "subcategory-GUID": "0CCE921D-69AE-11D9-BED3-505054503030,0CCE9223-69AE-11D9-BED3-505054503030,0CCE921F-69AE-11D9-BED3-505054503030,0CCE921E-69AE-11D9-BED3-505054503030,0CCE9245-69AE-11D9-BED3-505054503030",
+        "type": "S"
+    },
+    {
+        "id":  4659,
+        "summary":  "A handle to an object was requested with intent to delete."
+    },
+    {
+        "id":  4660,
+        "summary":  "An object was deleted.",
+        "category": "Object Access",
+        "subcategory": "File System,Kernel Object,Registry",
+        "subcategory-GUID": "0CCE921D-69AE-11D9-BED3-505054503030,0CCE921F-69AE-11D9-BED3-505054503030,0CCE921E-69AE-11D9-BED3-505054503030",
+        "type": "S"
+    },
+    {
+        "id":  4661,
+        "summary":  "A handle to an object was requested.",
+        "category": "DS Access",
+        "subcategory": "Directory Service Access,SAM",
+        "subcategory-GUID": "0CCE923B-69AE-11D9-BED3-505054503030,0CCE9220-69AE-11D9-BED3-505054503030",
+        "type": "S,F"
+    },
+    {
+        "id":  4662,
+        "summary":  "An operation was performed on an object.",
+        "category": "DS Access,Object Access",
+        "subcategory": "Directory Service Access",
+        "subcategory-GUID": "0CCE923B-69AE-11D9-BED3-505054503030",
+        "type": "S,F"
+    },
+    {
+        "id":  4663,
+        "summary":  "An attempt was made to access an object.",
+        "category": "Object Access",
+        "subcategory": "File System,Kernel Object,Registry,Removable Storage",
+        "subcategory-GUID": "0CCE921D-69AE-11D9-BED3-505054503030,0CCE921F-69AE-11D9-BED3-505054503030,0CCE921E-69AE-11D9-BED3-505054503030,0CCE9245-69AE-11D9-BED3-505054503030",
+        "type": "S"
+    },
+    {
+        "id":  4664,
+        "summary":  "An attempt was made to create a hard link.",
+        "category": "Object Access",
+        "subcategory": "File System",
+        "subcategory-GUID": "0CCE921D-69AE-11D9-BED3-505054503030",
+        "type": "S"
+    },
+    {
+        "id":  4665,
+        "summary":  "An attempt was made to create an application client context.",
+        "category": "Object Access",
+        "subcategory": "Application Generated",
+        "subcategory-GUID": "0CCE9222-69AE-11D9-BED3-505054503030",
+        "type": "-"
+    },
+    {
+        "id":  4666,
+        "summary":  "An application attempted an operation.",
+        "category": "Object Access",
+        "subcategory": "Application Generated",
+        "subcategory-GUID": "0CCE9222-69AE-11D9-BED3-505054503030",
+        "type": "-"
+    },
+    {
+        "id":  4667,
+        "summary":  "An application client context was deleted.",
+        "category": "Object Access",
+        "subcategory": "Application Generated",
+        "subcategory-GUID": "0CCE9222-69AE-11D9-BED3-505054503030",
+        "type": "-"
+    },
+    {
+        "id":  4668,
+        "summary":  "An application was initialized.",
+        "category": "Object Access",
+        "subcategory": "Application Generated",
+        "subcategory-GUID": "0CCE9222-69AE-11D9-BED3-505054503030",
+        "type": "-"
+    },
+    {
+        "id":  4670,
+        "summary":  "Permissions on an object were changed.",
+        "category": "Object Access,Policy Change",
+        "subcategory": "File System,Registry,Authentication Policy Change,Authorization Policy Change",
+        "subcategory-GUID": "0CCE921D-69AE-11D9-BED3-505054503030,0CCE921E-69AE-11D9-BED3-505054503030,0CCE9230-69AE-11D9-BED3-505054503030,0CCE9231-69AE-11D9-BED3-505054503030",
+        "type": "S"
+    },
+    {
+        "id":  4671,
+        "summary":  "An application attempted to access a blocked ordinal through the TBS.",
+        "category": "Object Access",
+        "subcategory": "Other Object Access Events",
+        "subcategory-GUID": "0CCE9227-69AE-11D9-BED3-505054503030",
+        "type": "-"
+    },
+    {
+        "id":  4672,
+        "summary":  "Special privileges assigned to new logon.",
+        "category": "Logon/Logoff",
+        "subcategory": "Special Logon",
+        "subcategory-GUID": "0CCE921B-69AE-11D9-BED3-505054503030",
+        "type": "S"
+    },
+    {
+        "id":  4673,
+        "summary":  "A privileged service was called.",
+        "category": "Privilege Use",
+        "subcategory": "Non Sensitive Privilege Use,Sensitive Privilege Use",
+        "subcategory-GUID": "0CCE9229-69AE-11D9-BED3-505054503030,0CCE9228-69AE-11D9-BED3-505054503030",
+        "type": "S,F"
+    },
+    {
+        "id":  4674,
+        "summary":  "An operation was attempted on a privileged object.",
+        "category": "Privilege Use",
+        "subcategory": "Non Sensitive Privilege Use,Sensitive Privilege Use",
+        "subcategory-GUID": "0CCE9229-69AE-11D9-BED3-505054503030,0CCE9228-69AE-11D9-BED3-505054503030",
+        "type": "S,F"
+    },
+    {
+        "id":  4675,
+        "summary":  "SIDs were filtered.",
+        "category": "Logon/Logoff",
+        "subcategory": "Logon",
+        "subcategory-GUID": "0CCE9215-69AE-11D9-BED3-505054503030",
+        "type": "S"
+    },
+    {
+        "id":  4688,
+        "summary":  "A new process has been created.",
+        "category": "Detailed Tracking",
+        "subcategory": "Process Creation",
+        "subcategory-GUID": "0CCE922B-69AE-11D9-BED3-505054503030",
+        "type": "S"
+    },
+    {
+        "id":  4689,
+        "summary":  "A process has exited.",
+        "category": "Detailed Tracking",
+        "subcategory": "Process Termination",
+        "subcategory-GUID": "0CCE922C-69AE-11D9-BED3-505054503030",
+        "type": "S"
+    },
+    {
+        "id":  4690,
+        "summary":  "An attempt was made to duplicate a handle to an object.",
+        "category": "Object Access",
+        "subcategory": "Handle Manipulation",
+        "subcategory-GUID": "0CCE9223-69AE-11D9-BED3-505054503030",
+        "type": "S"
+    },
+    {
+        "id":  4691,
+        "summary":  "Indirect access to an object was requested.",
+        "category": "Object Access",
+        "subcategory": "Other Object Access Events",
+        "subcategory-GUID": "0CCE9227-69AE-11D9-BED3-505054503030",
+        "type": "S"
+    },
+    {
+        "id":  4692,
+        "summary":  "Backup of data protection master key was attempted.",
+        "category": "Detailed Tracking",
+        "subcategory": "DPAPI Activity",
+        "subcategory-GUID": "0CCE922D-69AE-11D9-BED3-505054503030",
+        "type": "S,F"
+    },
+    {
+        "id":  4693,
+        "summary":  "Recovery of data protection master key was attempted.",
+        "category": "Detailed Tracking",
+        "subcategory": "DPAPI Activity",
+        "subcategory-GUID": "0CCE922D-69AE-11D9-BED3-505054503030",
+        "type": "S,F"
+    },
+    {
+        "id":  4694,
+        "summary":  "Protection of auditable protected data was attempted.",
+        "category": "Detailed Tracking",
+        "subcategory": "DPAPI Activity",
+        "subcategory-GUID": "0CCE922D-69AE-11D9-BED3-505054503030",
+        "type": "S,F"
+    },
+    {
+        "id":  4695,
+        "summary":  "Unprotection of auditable protected data was attempted.",
+        "category": "Detailed Tracking",
+        "subcategory": "DPAPI Activity",
+        "subcategory-GUID": "0CCE922D-69AE-11D9-BED3-505054503030",
+        "type": "S,F"
+    },
+    {
+        "id":  4696,
+        "summary":  "A primary token was assigned to process.",
+        "category": "Detailed Tracking",
+        "subcategory": "Process Creation",
+        "subcategory-GUID": "0CCE922B-69AE-11D9-BED3-505054503030",
+        "type": "S"
+    },
+    {
+        "id":  4697,
+        "summary":  "A service was installed in the system.",
+        "category": "System",
+        "subcategory": "Security System Extension",
+        "subcategory-GUID": "0CCE9211-69AE-11D9-BED3-505054503030",
+        "type": "S"
+    },
+    {
+        "id":  4698,
+        "summary":  "A scheduled task was created.",
+        "category": "Object Access",
+        "subcategory": "Other Object Access Events",
+        "subcategory-GUID": "0CCE9227-69AE-11D9-BED3-505054503030",
+        "type": "S"
+    },
+    {
+        "id":  4699,
+        "summary":  "A scheduled task was deleted.",
+        "category": "Object Access",
+        "subcategory": "Other Object Access Events",
+        "subcategory-GUID": "0CCE9227-69AE-11D9-BED3-505054503030",
+        "type": "S"
+    },
+    {
+        "id":  4700,
+        "summary":  "A scheduled task was enabled.",
+        "category": "Object Access",
+        "subcategory": "Other Object Access Events",
+        "subcategory-GUID": "0CCE9227-69AE-11D9-BED3-505054503030",
+        "type": "S"
+    },
+    {
+        "id":  4701,
+        "summary":  "A scheduled task was disabled.",
+        "category": "Object Access",
+        "subcategory": "Other Object Access Events",
+        "subcategory-GUID": "0CCE9227-69AE-11D9-BED3-505054503030",
+        "type": "S"
+    },
+    {
+        "id":  4702,
+        "summary":  "A scheduled task was updated.",
+        "category": "Object Access",
+        "subcategory": "Other Object Access Events",
+        "subcategory-GUID": "0CCE9227-69AE-11D9-BED3-505054503030",
+        "type": "S"
+    },
+    {
+        "id":  4703,
+        "summary":  "A token right was adjusted.",
+        "category": "Policy Change,Detailed Tracking",
+        "subcategory": "Authorization Policy Change,Token Right Adjusted Events",
+        "subcategory-GUID": "0CCE9231-69AE-11D9-BED3-505054503030,0CCE924A-69AE-11D9-BED3-505054503030",
+        "type": "S"
+    },
+    {
+        "id":  4704,
+        "summary":  "A user right was assigned.",
+        "category": "Policy Change",
+        "subcategory": "Authorization Policy Change",
+        "subcategory-GUID": "0CCE9231-69AE-11D9-BED3-505054503030",
+        "type": "S"
+    },
+    {
+        "id":  4705,
+        "summary":  "A user right was removed.",
+        "category": "Policy Change",
+        "subcategory": "Authorization Policy Change",
+        "subcategory-GUID": "0CCE9231-69AE-11D9-BED3-505054503030",
+        "type": "S"
+    },
+    {
+        "id":  4706,
+        "summary":  "A new trust was created to a domain.",
+        "category": "Policy Change",
+        "subcategory": "Authentication Policy Change",
+        "subcategory-GUID": "0CCE9230-69AE-11D9-BED3-505054503030",
+        "type": "S"
+    },
+    {
+        "id":  4707,
+        "summary":  "A trust to a domain was removed.",
+        "category": "Policy Change",
+        "subcategory": "Authentication Policy Change",
+        "subcategory-GUID": "0CCE9230-69AE-11D9-BED3-505054503030",
+        "type": "S"
+    },
+    {
+        "id":  4709,
+        "summary":  "The IPsec Policy Agent service was started.",
+        "category": "Policy Change",
+        "subcategory": "Filtering Platform Policy Change",
+        "subcategory-GUID": "0CCE9233-69AE-11D9-BED3-505054503030",
+        "type": "S"
+    },
+    {
+        "id":  4710,
+        "summary":  "The IPsec Policy Agent service was disabled.",
+        "category": "Policy Change",
+        "subcategory": "Filtering Platform Policy Change",
+        "subcategory-GUID": "0CCE9233-69AE-11D9-BED3-505054503030",
+        "type": "S"
+    },
+    {
+        "id":  4711,
+        "summary":  "%1",
+        "category": "Policy Change",
+        "subcategory": "Filtering Platform Policy Change",
+        "subcategory-GUID": "0CCE9233-69AE-11D9-BED3-505054503030",
+        "type": "S"
+    },
+    {
+        "id":  4712,
+        "summary":  "IPsec Policy Agent encountered a potentially serious failure.",
+        "category": "Policy Change",
+        "subcategory": "Filtering Platform Policy Change",
+        "subcategory-GUID": "0CCE9233-69AE-11D9-BED3-505054503030",
+        "type": "F"
+    },
+    {
+        "id":  4713,
+        "summary":  "Kerberos policy was changed.",
+        "category": "Policy Change",
+        "subcategory": "Authentication Policy Change",
+        "subcategory-GUID": "0CCE9230-69AE-11D9-BED3-505054503030",
+        "type": "S"
+    },
+    {
+        "id":  4714,
+        "summary":  "Data Recovery Agent group policy for Encrypting File System (EFS) has changed. The new changes have been applied.",
+        "category": "Policy Change",
+        "subcategory": "Other Policy Change Events",
+        "subcategory-GUID": "0CCE9234-69AE-11D9-BED3-505054503030",
+        "type": "S"
+    },
+    {
+        "id":  4715,
+        "summary":  "The audit policy (SACL) on an object was changed.",
+        "category": "Policy Change",
+        "subcategory": "Audit Policy Change",
+        "subcategory-GUID": "0CCE922F-69AE-11D9-BED3-505054503030",
+        "type": "S"
+    },
+    {
+        "id":  4716,
+        "summary":  "Trusted domain information was modified.",
+        "category": "Policy Change",
+        "subcategory": "Authentication Policy Change",
+        "subcategory-GUID": "0CCE9230-69AE-11D9-BED3-505054503030",
+        "type": "S"
+    },
+    {
+        "id":  4717,
+        "summary":  "System security access was granted to an account.",
+        "category": "Policy Change",
+        "subcategory": "Authentication Policy Change",
+        "subcategory-GUID": "0CCE9230-69AE-11D9-BED3-505054503030",
+        "type": "S"
+    },
+    {
+        "id":  4718,
+        "summary":  "System security access was removed from an account.",
+        "category": "Policy Change",
+        "subcategory": "Authentication Policy Change",
+        "subcategory-GUID": "0CCE9230-69AE-11D9-BED3-505054503030",
+        "type": "S"
+    },
+    {
+        "id":  4719,
+        "summary":  "System audit policy was changed.",
+        "category": "Policy Change",
+        "subcategory": "Audit Policy Change",
+        "subcategory-GUID": "0CCE922F-69AE-11D9-BED3-505054503030",
+        "type": "S"
+    },
+    {
+        "id":  4720,
+        "summary":  "A user account was created.",
+        "category": "Account Management",
+        "subcategory": "User Account Management",
+        "subcategory-GUID": "0CCE9235-69AE-11D9-BED3-505054503030",
+        "type": "S"
+    },
+    {
+        "id":  4722,
+        "summary":  "A user account was enabled.",
+        "category": "Account Management",
+        "subcategory": "User Account Management",
+        "subcategory-GUID": "0CCE9235-69AE-11D9-BED3-505054503030",
+        "type": "S"
+    },
+    {
+        "id":  4723,
+        "summary":  "An attempt was made to change an account\u0027s password.",
+        "category": "Account Management",
+        "subcategory": "User Account Management",
+        "subcategory-GUID": "0CCE9235-69AE-11D9-BED3-505054503030",
+        "type": "S,F"
+    },
+    {
+        "id":  4724,
+        "summary":  "An attempt was made to reset an account\u0027s password.",
+        "category": "Account Management",
+        "subcategory": "User Account Management",
+        "subcategory-GUID": "0CCE9235-69AE-11D9-BED3-505054503030",
+        "type": "S,F"
+    },
+    {
+        "id":  4725,
+        "summary":  "A user account was disabled.",
+        "category": "Account Management",
+        "subcategory": "User Account Management",
+        "subcategory-GUID": "0CCE9235-69AE-11D9-BED3-505054503030",
+        "type": "S"
+    },
+    {
+        "id":  4726,
+        "summary":  "A user account was deleted.",
+        "category": "Account Management",
+        "subcategory": "User Account Management",
+        "subcategory-GUID": "0CCE9235-69AE-11D9-BED3-505054503030",
+        "type": "S"
+    },
+    {
+        "id":  4727,
+        "summary":  "A security-enabled global group was created.",
+        "category": "Account Management",
+        "subcategory": "Security Group Management",
+        "subcategory-GUID": "0CCE9237-69AE-11D9-BED3-505054503030",
+        "type": "S"
+    },
+    {
+        "id":  4728,
+        "summary":  "A member was added to a security-enabled global group.",
+        "category": "Account Management",
+        "subcategory": "Security Group Management",
+        "subcategory-GUID": "0CCE9237-69AE-11D9-BED3-505054503030",
+        "type": "S"
+    },
+    {
+        "id":  4729,
+        "summary":  "A member was removed from a security-enabled global group.",
+        "category": "Account Management",
+        "subcategory": "Security Group Management",
+        "subcategory-GUID": "0CCE9237-69AE-11D9-BED3-505054503030",
+        "type": "S"
+    },
+    {
+        "id":  4730,
+        "summary":  "A security-enabled global group was deleted.",
+        "category": "Account Management",
+        "subcategory": "Security Group Management",
+        "subcategory-GUID": "0CCE9237-69AE-11D9-BED3-505054503030",
+        "type": "S"
+    },
+    {
+        "id":  4731,
+        "summary":  "A security-enabled local group was created.",
+        "category": "Account Management",
+        "subcategory": "Security Group Management",
+        "subcategory-GUID": "0CCE9237-69AE-11D9-BED3-505054503030",
+        "type": "S"
+    },
+    {
+        "id":  4732,
+        "summary":  "A member was added to a security-enabled local group.",
+        "category": "Account Management",
+        "subcategory": "Security Group Management",
+        "subcategory-GUID": "0CCE9237-69AE-11D9-BED3-505054503030",
+        "type": "S"
+    },
+    {
+        "id":  4733,
+        "summary":  "A member was removed from a security-enabled local group.",
+        "category": "Account Management",
+        "subcategory": "Security Group Management",
+        "subcategory-GUID": "0CCE9237-69AE-11D9-BED3-505054503030",
+        "type": "S"
+    },
+    {
+        "id":  4734,
+        "summary":  "A security-enabled local group was deleted.",
+        "category": "Account Management",
+        "subcategory": "Security Group Management",
+        "subcategory-GUID": "0CCE9237-69AE-11D9-BED3-505054503030",
+        "type": "S"
+    },
+    {
+        "id":  4735,
+        "summary":  "A security-enabled local group was changed.",
+        "category": "Account Management",
+        "subcategory": "Security Group Management",
+        "subcategory-GUID": "0CCE9237-69AE-11D9-BED3-505054503030",
+        "type": "S"
+    },
+    {
+        "id":  4737,
+        "summary":  "A security-enabled global group was changed.",
+        "category": "Account Management",
+        "subcategory": "Security Group Management",
+        "subcategory-GUID": "0CCE9237-69AE-11D9-BED3-505054503030",
+        "type": "S"
+    },
+    {
+        "id":  4738,
+        "summary":  "A user account was changed.",
+        "category": "Account Management",
+        "subcategory": "User Account Management",
+        "subcategory-GUID": "0CCE9235-69AE-11D9-BED3-505054503030",
+        "type": "S"
+    },
+    {
+        "id":  4739,
+        "summary":  "Domain Policy was changed.",
+        "category": "Policy Change",
+        "subcategory": "Authentication Policy Change",
+        "subcategory-GUID": "0CCE9230-69AE-11D9-BED3-505054503030",
+        "type": "S"
+    },
+    {
+        "id":  4740,
+        "summary":  "A user account was locked out.",
+        "category": "Account Management",
+        "subcategory": "User Account Management",
+        "subcategory-GUID": "0CCE9235-69AE-11D9-BED3-505054503030",
+        "type": "S"
+    },
+    {
+        "id":  4741,
+        "summary":  "A computer account was created.",
+        "category": "Account Management",
+        "subcategory": "Computer Account Management",
+        "subcategory-GUID": "0CCE9236-69AE-11D9-BED3-505054503030",
+        "type": "S"
+    },
+    {
+        "id":  4742,
+        "summary":  "A computer account was changed.",
+        "category": "Account Management",
+        "subcategory": "Computer Account Management",
+        "subcategory-GUID": "0CCE9236-69AE-11D9-BED3-505054503030",
+        "type": "S"
+    },
+    {
+        "id":  4743,
+        "summary":  "A computer account was deleted.",
+        "category": "Account Management",
+        "subcategory": "Computer Account Management",
+        "subcategory-GUID": "0CCE9236-69AE-11D9-BED3-505054503030",
+        "type": "S"
+    },
+    {
+        "id":  4744,
+        "summary":  "A security-disabled local group was created.",
+        "category": "Account Management",
+        "subcategory": "Distribution Group Management",
+        "subcategory-GUID": "0CCE9238-69AE-11D9-BED3-505054503030",
+        "type": "S"
+    },
+    {
+        "id":  4745,
+        "summary":  "A security-disabled local group was changed.",
+        "category": "Account Management",
+        "subcategory": "Distribution Group Management",
+        "subcategory-GUID": "0CCE9238-69AE-11D9-BED3-505054503030",
+        "type": "S"
+    },
+    {
+        "id":  4746,
+        "summary":  "A member was added to a security-disabled local group.",
+        "category": "Account Management",
+        "subcategory": "Distribution Group Management",
+        "subcategory-GUID": "0CCE9238-69AE-11D9-BED3-505054503030",
+        "type": "S"
+    },
+    {
+        "id":  4747,
+        "summary":  "A member was removed from a security-disabled local group.",
+        "category": "Account Management",
+        "subcategory": "Distribution Group Management",
+        "subcategory-GUID": "0CCE9238-69AE-11D9-BED3-505054503030",
+        "type": "S"
+    },
+    {
+        "id":  4748,
+        "summary":  "A security-disabled local group was deleted.",
+        "category": "Account Management",
+        "subcategory": "Distribution Group Management",
+        "subcategory-GUID": "0CCE9238-69AE-11D9-BED3-505054503030",
+        "type": "S"
+    },
+    {
+        "id":  4749,
+        "summary":  "A security-disabled global group was created.",
+        "category": "Account Management",
+        "subcategory": "Distribution Group Management",
+        "subcategory-GUID": "0CCE9238-69AE-11D9-BED3-505054503030",
+        "type": "S"
+    },
+    {
+        "id":  4750,
+        "summary":  "A security-disabled global group was changed.",
+        "category": "Account Management",
+        "subcategory": "Distribution Group Management",
+        "subcategory-GUID": "0CCE9238-69AE-11D9-BED3-505054503030",
+        "type": "S"
+    },
+    {
+        "id":  4751,
+        "summary":  "A member was added to a security-disabled global group.",
+        "category": "Account Management",
+        "subcategory": "Distribution Group Management",
+        "subcategory-GUID": "0CCE9238-69AE-11D9-BED3-505054503030",
+        "type": "S"
+    },
+    {
+        "id":  4752,
+        "summary":  "A member was removed from a security-disabled global group.",
+        "category": "Account Management",
+        "subcategory": "Distribution Group Management",
+        "subcategory-GUID": "0CCE9238-69AE-11D9-BED3-505054503030",
+        "type": "S"
+    },
+    {
+        "id":  4753,
+        "summary":  "A security-disabled global group was deleted.",
+        "category": "Account Management",
+        "subcategory": "Distribution Group Management",
+        "subcategory-GUID": "0CCE9238-69AE-11D9-BED3-505054503030",
+        "type": "S"
+    },
+    {
+        "id":  4754,
+        "summary":  "A security-enabled universal group was created.",
+        "category": "Account Management",
+        "subcategory": "Security Group Management",
+        "subcategory-GUID": "0CCE9237-69AE-11D9-BED3-505054503030",
+        "type": "S"
+    },
+    {
+        "id":  4755,
+        "summary":  "A security-enabled universal group was changed.",
+        "category": "Account Management",
+        "subcategory": "Security Group Management",
+        "subcategory-GUID": "0CCE9237-69AE-11D9-BED3-505054503030",
+        "type": "S"
+    },
+    {
+        "id":  4756,
+        "summary":  "A member was added to a security-enabled universal group.",
+        "category": "Account Management",
+        "subcategory": "Security Group Management",
+        "subcategory-GUID": "0CCE9237-69AE-11D9-BED3-505054503030",
+        "type": "S"
+    },
+    {
+        "id":  4757,
+        "summary":  "A member was removed from a security-enabled universal group.",
+        "category": "Account Management",
+        "subcategory": "Security Group Management",
+        "subcategory-GUID": "0CCE9237-69AE-11D9-BED3-505054503030",
+        "type": "S"
+    },
+    {
+        "id":  4758,
+        "summary":  "A security-enabled universal group was deleted.",
+        "category": "Account Management",
+        "subcategory": "Security Group Management",
+        "subcategory-GUID": "0CCE9237-69AE-11D9-BED3-505054503030",
+        "type": "S"
+    },
+    {
+        "id":  4759,
+        "summary":  "A security-disabled universal group was created.",
+        "category": "Account Management",
+        "subcategory": "Distribution Group Management",
+        "subcategory-GUID": "0CCE9238-69AE-11D9-BED3-505054503030",
+        "type": "S"
+    },
+    {
+        "id":  4760,
+        "summary":  "A security-disabled universal group was changed.",
+        "category": "Account Management",
+        "subcategory": "Distribution Group Management",
+        "subcategory-GUID": "0CCE9238-69AE-11D9-BED3-505054503030",
+        "type": "S"
+    },
+    {
+        "id":  4761,
+        "summary":  "A member was added to a security-disabled universal group.",
+        "category": "Account Management",
+        "subcategory": "Distribution Group Management",
+        "subcategory-GUID": "0CCE9238-69AE-11D9-BED3-505054503030",
+        "type": "S"
+    },
+    {
+        "id":  4762,
+        "summary":  "A member was removed from a security-disabled universal group.",
+        "category": "Account Management",
+        "subcategory": "Distribution Group Management",
+        "subcategory-GUID": "0CCE9238-69AE-11D9-BED3-505054503030",
+        "type": "S"
+    },
+    {
+        "id":  4763,
+        "summary":  "A security-disabled universal group was deleted.",
+        "category": "Account Management",
+        "subcategory": "Distribution Group Management",
+        "subcategory-GUID": "0CCE9238-69AE-11D9-BED3-505054503030",
+        "type": "S"
+    },
+    {
+        "id":  4764,
+        "summary":  "A group’s type was changed.",
+        "category": "Account Management",
+        "subcategory": "Security Group Management",
+        "subcategory-GUID": "0CCE9237-69AE-11D9-BED3-505054503030",
+        "type": "S"
+    },
+    {
+        "id":  4765,
+        "summary":  "SID History was added to an account.",
+        "category": "Account Management",
+        "subcategory": "User Account Management",
+        "subcategory-GUID": "0CCE9235-69AE-11D9-BED3-505054503030",
+        "type": "S"
+    },
+    {
+        "id":  4766,
+        "summary":  "An attempt to add SID History to an account failed.",
+        "category": "Account Management",
+        "subcategory": "User Account Management",
+        "subcategory-GUID": "0CCE9235-69AE-11D9-BED3-505054503030",
+        "type": "F"
+    },
+    {
+        "id":  4767,
+        "summary":  "A user account was unlocked.",
+        "category": "Account Management",
+        "subcategory": "User Account Management",
+        "subcategory-GUID": "0CCE9235-69AE-11D9-BED3-505054503030",
+        "type": "S"
+    },
+    {
+        "id":  4768,
+        "summary":  "A Kerberos authentication ticket (TGT) was requested.",
+        "category": "Account Logon",
+        "subcategory": "Kerberos Authentication Service",
+        "subcategory-GUID": "0CCE9242-69AE-11D9-BED3-505054503030",
+        "type": "S,F"
+    },
+    {
+        "id":  4769,
+        "summary":  "A Kerberos service ticket was requested.",
+        "category": "Account Logon",
+        "subcategory": "Kerberos Service Ticket Operations",
+        "subcategory-GUID": "0CCE9240-69AE-11D9-BED3-505054503030",
+        "type": "S,F"
+    },
+    {
+        "id":  4770,
+        "summary":  "A Kerberos service ticket was renewed.",
+        "category": "Account Logon",
+        "subcategory": "Kerberos Service Ticket Operations",
+        "subcategory-GUID": "0CCE9240-69AE-11D9-BED3-505054503030",
+        "type": "S"
+    },
+    {
+        "id":  4771,
+        "summary":  "Kerberos pre-authentication failed.",
+        "category": "Account Logon",
+        "subcategory": "Kerberos Authentication Service",
+        "subcategory-GUID": "0CCE9242-69AE-11D9-BED3-505054503030",
+        "type": "F"
+    },
+    {
+        "id":  4772,
+        "summary":  "A Kerberos authentication ticket request failed.",
+        "category": "Account Logon",
+        "subcategory": "Kerberos Authentication Service",
+        "subcategory-GUID": "0CCE9242-69AE-11D9-BED3-505054503030",
+        "type": "F"
+    },
+    {
+        "id":  4773,
+        "summary":  "A Kerberos service ticket request failed.",
+        "category": "Account Logon",
+        "subcategory": "Kerberos Service Ticket Operations",
+        "subcategory-GUID": "0CCE9240-69AE-11D9-BED3-505054503030",
+        "type": "F"
+    },
+    {
+        "id":  4774,
+        "summary":  "An account was mapped for logon.",
+        "category": "Account Logon",
+        "subcategory": "Credential Validation",
+        "subcategory-GUID": "0CCE923F-69AE-11D9-BED3-505054503030",
+        "type": "S,F"
+    },
+    {
+        "id":  4775,
+        "summary":  "An account could not be mapped for logon.",
+        "category": "Account Logon",
+        "subcategory": "Credential Validation",
+        "subcategory-GUID": "0CCE923F-69AE-11D9-BED3-505054503030",
+        "type": "F"
+    },
+    {
+        "id":  4776,
+        "summary":  "The computer attempted to validate the credentials for an account.",
+        "category": "Account Logon",
+        "subcategory": "Credential Validation",
+        "subcategory-GUID": "0CCE923F-69AE-11D9-BED3-505054503030",
+        "type": "S,F"
+    },
+    {
+        "id":  4777,
+        "summary":  "The domain controller failed to validate the credentials for an account.",
+        "category": "Account Logon",
+        "subcategory": "Credential Validation",
+        "subcategory-GUID": "0CCE923F-69AE-11D9-BED3-505054503030",
+        "type": "F"
+    },
+    {
+        "id":  4778,
+        "summary":  "A session was reconnected to a Window Station.",
+        "category": "Logon/Logoff",
+        "subcategory": "Other Logon/Logoff Events",
+        "subcategory-GUID": "0CCE921C-69AE-11D9-BED3-505054503030",
+        "type": "S"
+    },
+    {
+        "id":  4779,
+        "summary":  "A session was disconnected from a Window Station.",
+        "category": "Logon/Logoff",
+        "subcategory": "Other Logon/Logoff Events",
+        "subcategory-GUID": "0CCE921C-69AE-11D9-BED3-505054503030",
+        "type": "S"
+    },
+    {
+        "id":  4780,
+        "summary":  "The ACL was set on accounts which are members of administrators groups.",
+        "category": "Account Management",
+        "subcategory": "User Account Management",
+        "subcategory-GUID": "0CCE9235-69AE-11D9-BED3-505054503030",
+        "type": "S"
+    },
+    {
+        "id":  4781,
+        "summary":  "The name of an account was changed:",
+        "category": "Account Management",
+        "subcategory": "User Account Management",
+        "subcategory-GUID": "0CCE9235-69AE-11D9-BED3-505054503030",
+        "type": "S"
+    },
+    {
+        "id":  4782,
+        "summary":  "The password hash an account was accessed.",
+        "category": "Account Management",
+        "subcategory": "Other Account Management Events",
+        "subcategory-GUID": "0CCE923A-69AE-11D9-BED3-505054503030",
+        "type": "S"
+    },
+    {
+        "id":  4783,
+        "summary":  "A basic application group was created.",
+        "category": "Account Management",
+        "subcategory": "Application Group Management",
+        "subcategory-GUID": "0CCE9239-69AE-11D9-BED3-505054503030",
+        "type": "S"
+    },
+    {
+        "id":  4784,
+        "summary":  "A basic application group was changed.",
+        "category": "Account Management",
+        "subcategory": "Application Group Management",
+        "subcategory-GUID": "0CCE9239-69AE-11D9-BED3-505054503030",
+        "type": "S"
+    },
+    {
+        "id":  4785,
+        "summary":  "A member was added to a basic application group.",
+        "category": "Account Management",
+        "subcategory": "Application Group Management",
+        "subcategory-GUID": "0CCE9239-69AE-11D9-BED3-505054503030",
+        "type": "S"
+    },
+    {
+        "id":  4786,
+        "summary":  "A member was removed from a basic application group.",
+        "category": "Account Management",
+        "subcategory": "Application Group Management",
+        "subcategory-GUID": "0CCE9239-69AE-11D9-BED3-505054503030",
+        "type": "S"
+    },
+    {
+        "id":  4787,
+        "summary":  "A non-member was added to a basic application group.",
+        "category": "Account Management",
+        "subcategory": "Application Group Management",
+        "subcategory-GUID": "0CCE9239-69AE-11D9-BED3-505054503030",
+        "type": "S"
+    },
+    {
+        "id":  4788,
+        "summary":  "A non-member was removed from a basic application group.",
+        "category": "Account Management",
+        "subcategory": "Application Group Management",
+        "subcategory-GUID": "0CCE9239-69AE-11D9-BED3-505054503030",
+        "type": "S"
+    },
+    {
+        "id":  4789,
+        "summary":  "A basic application group was deleted.",
+        "category": "Account Management",
+        "subcategory": "Application Group Management",
+        "subcategory-GUID": "0CCE9239-69AE-11D9-BED3-505054503030",
+        "type": "S"
+    },
+    {
+        "id":  4790,
+        "summary":  "An LDAP query group was created.",
+        "category": "Account Management",
+        "subcategory": "Application Group Management",
+        "subcategory-GUID": "0CCE9239-69AE-11D9-BED3-505054503030",
+        "type": "S"
+    },
+    {
+        "id":  4791,
+        "summary":  "A basic application group was changed.",
+        "category": "Account Management",
+        "subcategory": "Application Group Management",
+        "subcategory-GUID": "0CCE9239-69AE-11D9-BED3-505054503030",
+        "type": "S"
+    },
+    {
+        "id":  4792,
+        "summary":  "An LDAP query group was deleted.",
+        "category": "Account Management",
+        "subcategory": "Application Group Management",
+        "subcategory-GUID": "0CCE9239-69AE-11D9-BED3-505054503030",
+        "type": "S"
+    },
+    {
+        "id":  4793,
+        "summary":  "The Password Policy Checking API was called.",
+        "category": "Account Management",
+        "subcategory": "Other Account Management Events",
+        "subcategory-GUID": "0CCE923A-69AE-11D9-BED3-505054503030",
+        "type": "S"
+    },
+    {
+        "id":  4794,
+        "summary":  "An attempt was made to set the Directory Services Restore Mode",
+        "category": "Account Management",
+        "subcategory": "User Account Management",
+        "subcategory-GUID": "0CCE9235-69AE-11D9-BED3-505054503030",
+        "type": "S,F"
+    },
+    {
+        "id":  4797,
+        "summary":  "An attempt was made to query the existence of a blank password for an account."
+    },
+    {
+        "id":  4798,
+        "summary":  "A user\u0027s local group membership was enumerated.",
+        "category": "Account Management",
+        "subcategory": "User Account Management",
+        "subcategory-GUID": "0CCE9235-69AE-11D9-BED3-505054503030",
+        "type": "S"
+    },
+    {
+        "id":  4799,
+        "summary":  "A security-enabled local group membership was enumerated.",
+        "category": "Account Management",
+        "subcategory": "Security Group Management",
+        "subcategory-GUID": "0CCE9237-69AE-11D9-BED3-505054503030",
+        "type": "S"
+    },
+    {
+        "id":  4800,
+        "summary":  "The workstation was locked.",
+        "category": "Logon/Logoff",
+        "subcategory": "Other Logon/Logoff Events",
+        "subcategory-GUID": "0CCE921C-69AE-11D9-BED3-505054503030",
+        "type": "S"
+    },
+    {
+        "id":  4801,
+        "summary":  "The workstation was unlocked.",
+        "category": "Logon/Logoff",
+        "subcategory": "Other Logon/Logoff Events",
+        "subcategory-GUID": "0CCE921C-69AE-11D9-BED3-505054503030",
+        "type": "S"
+    },
+    {
+        "id":  4802,
+        "summary":  "The screen saver was invoked.",
+        "category": "Logon/Logoff",
+        "subcategory": "Other Logon/Logoff Events",
+        "subcategory-GUID": "0CCE921C-69AE-11D9-BED3-505054503030",
+        "type": "S"
+    },
+    {
+        "id":  4803,
+        "summary":  "The screen saver was dismissed.",
+        "category": "Logon/Logoff",
+        "subcategory": "Other Logon/Logoff Events",
+        "subcategory-GUID": "0CCE921C-69AE-11D9-BED3-505054503030",
+        "type": "S"
+    },
+    {
+        "id":  4816,
+        "summary":  "RPC detected an integrity violation while decrypting an incoming message.",
+        "category": "System",
+        "subcategory": "System Integrity",
+        "subcategory-GUID": "0CCE9212-69AE-11D9-BED3-505054503030",
+        "type": "S"
+    },
+    {
+        "id":  4817,
+        "summary":  "Auditing settings on object were changed.",
+        "category": "Policy Change",
+        "subcategory": "Audit Policy Change",
+        "subcategory-GUID": "0CCE922F-69AE-11D9-BED3-505054503030",
+        "type": "S"
+    },
+    {
+        "id":  4818,
+        "summary":  "Proposed Central Access Policy does not grant the same access permissions as the current Central Access Policy.",
+        "category": "Object Access",
+        "subcategory": "Central Access Policy Staging",
+        "subcategory-GUID": "0CCE9246-69AE-11D9-BED3-505054503030}",
+        "type": "S"
+    },
+    {
+        "id":  4819,
+        "summary":  "Central Access Policies on the machine have been changed.",
+        "category": "Policy Change",
+        "subcategory": "Other Policy Change Events",
+        "subcategory-GUID": "0CCE9234-69AE-11D9-BED3-505054503030",
+        "type": "S"
+    },
+    {
+        "id":  4820,
+        "summary":  "A Kerberos Ticket-granting-ticket (TGT) was denied because the device does not meet the access control restrictions."
+    },
+    {
+        "id":  4821,
+        "summary":  "A Kerberos service ticket was denied because the user, device, or both does not meet the access control restrictions."
+    },
+    {
+        "id":  4822,
+        "summary":  "NTLM authentication failed because the account was a member of the Protected User group."
+    },
+    {
+        "id":  4823,
+        "summary":  "NTLM authentication failed because access control restrictions are required."
+    },
+    {
+        "id":  4824,
+        "summary":  "Kerberos preauthentication by using DES or RC4 failed because the account was a member of the Protected User group."
+    },
+    {
+        "id":  4825,
+        "summary":  "A user was denied the access to Remote Desktop. By default, users are allowed to connect only if they are members of the Remote Desktop Users group or Administrators group."
+    },
+    {
+        "id":  4826,
+        "summary":  "Boot Configuration Data loaded.",
+        "category": "Policy Change",
+        "subcategory": "Other Policy Change Events",
+        "subcategory-GUID": "0CCE9234-69AE-11D9-BED3-505054503030",
+        "type": "S"
+    },
+    {
+        "id":  4830,
+        "summary":  "SID History was removed from an account."
+    },
+    {
+        "id":  4864,
+        "summary":  "A namespace collision was detected.",
+        "category": "Policy Change",
+        "subcategory": "Authentication Policy Change",
+        "subcategory-GUID": "0CCE9230-69AE-11D9-BED3-505054503030",
+        "type": "S"
+    },
+    {
+        "id":  4865,
+        "summary":  "A trusted forest information entry was added.",
+        "category": "Policy Change",
+        "subcategory": "Authentication Policy Change",
+        "subcategory-GUID": "0CCE9230-69AE-11D9-BED3-505054503030",
+        "type": "S"
+    },
+    {
+        "id":  4866,
+        "summary":  "A trusted forest information entry was removed.",
+        "category": "Policy Change",
+        "subcategory": "Authentication Policy Change",
+        "subcategory-GUID": "0CCE9230-69AE-11D9-BED3-505054503030",
+        "type": "S"
+    },
+    {
+        "id":  4867,
+        "summary":  "A trusted forest information entry was modified.",
+        "category": "Policy Change",
+        "subcategory": "Authentication Policy Change",
+        "subcategory-GUID": "0CCE9230-69AE-11D9-BED3-505054503030",
+        "type": "S"
+    },
+    {
+        "id":  4868,
+        "summary":  "The certificate manager denied a pending certificate request.",
+        "category": "Object Access",
+        "subcategory": "Certification Services",
+        "subcategory-GUID": "0CCE9221-69AE-11D9-BED3-505054503030",
+        "type": "-"
+    },
+    {
+        "id":  4869,
+        "summary":  "Certificate Services received a resubmitted certificate request.",
+        "category": "Object Access",
+        "subcategory": "Certification Services",
+        "subcategory-GUID": "0CCE9221-69AE-11D9-BED3-505054503030",
+        "type": "-"
+    },
+    {
+        "id":  4870,
+        "summary":  "Certificate Services revoked a certificate.",
+        "category": "Object Access",
+        "subcategory": "Certification Services",
+        "subcategory-GUID": "0CCE9221-69AE-11D9-BED3-505054503030",
+        "type": "-"
+    },
+    {
+        "id":  4871,
+        "summary":  "Certificate Services received a request to publish the certificate revocation list (CRL).",
+        "category": "Object Access",
+        "subcategory": "Certification Services",
+        "subcategory-GUID": "0CCE9221-69AE-11D9-BED3-505054503030",
+        "type": "-"
+    },
+    {
+        "id":  4872,
+        "summary":  "Certificate Services published the certificate revocation list (CRL).",
+        "category": "Object Access",
+        "subcategory": "Certification Services",
+        "subcategory-GUID": "0CCE9221-69AE-11D9-BED3-505054503030",
+        "type": "-"
+    },
+    {
+        "id":  4873,
+        "summary":  "A certificate request extension changed.",
+        "category": "Object Access",
+        "subcategory": "Certification Services",
+        "subcategory-GUID": "0CCE9221-69AE-11D9-BED3-505054503030",
+        "type": "-"
+    },
+    {
+        "id":  4874,
+        "summary":  "One or more certificate request attributes changed.",
+        "category": "Object Access",
+        "subcategory": "Certification Services",
+        "subcategory-GUID": "0CCE9221-69AE-11D9-BED3-505054503030",
+        "type": "-"
+    },
+    {
+        "id":  4875,
+        "summary":  "Certificate Services received a request to shut down.",
+        "category": "Object Access",
+        "subcategory": "Certification Services",
+        "subcategory-GUID": "0CCE9221-69AE-11D9-BED3-505054503030",
+        "type": "-"
+    },
+    {
+        "id":  4876,
+        "summary":  "Certificate Services backup started.",
+        "category": "Object Access",
+        "subcategory": "Certification Services",
+        "subcategory-GUID": "0CCE9221-69AE-11D9-BED3-505054503030",
+        "type": "-"
+    },
+    {
+        "id":  4877,
+        "summary":  "Certificate Services backup completed.",
+        "category": "Object Access",
+        "subcategory": "Certification Services",
+        "subcategory-GUID": "0CCE9221-69AE-11D9-BED3-505054503030",
+        "type": "-"
+    },
+    {
+        "id":  4878,
+        "summary":  "Certificate Services restore started.",
+        "category": "Object Access",
+        "subcategory": "Certification Services",
+        "subcategory-GUID": "0CCE9221-69AE-11D9-BED3-505054503030",
+        "type": "-"
+    },
+    {
+        "id":  4879,
+        "summary":  "Certificate Services restore completed.",
+        "category": "Object Access",
+        "subcategory": "Certification Services",
+        "subcategory-GUID": "0CCE9221-69AE-11D9-BED3-505054503030",
+        "type": "-"
+    },
+    {
+        "id":  4880,
+        "summary":  "Certificate Services started.",
+        "category": "Object Access",
+        "subcategory": "Certification Services",
+        "subcategory-GUID": "0CCE9221-69AE-11D9-BED3-505054503030",
+        "type": "-"
+    },
+    {
+        "id":  4881,
+        "summary":  "Certificate Services stopped.",
+        "category": "Object Access",
+        "subcategory": "Certification Services",
+        "subcategory-GUID": "0CCE9221-69AE-11D9-BED3-505054503030",
+        "type": "-"
+    },
+    {
+        "id":  4882,
+        "summary":  "The security permissions for Certificate Services changed.",
+        "category": "Object Access",
+        "subcategory": "Certification Services",
+        "subcategory-GUID": "0CCE9221-69AE-11D9-BED3-505054503030",
+        "type": "-"
+    },
+    {
+        "id":  4883,
+        "summary":  "Certificate Services retrieved an archived key.",
+        "category": "Object Access",
+        "subcategory": "Certification Services",
+        "subcategory-GUID": "0CCE9221-69AE-11D9-BED3-505054503030",
+        "type": "-"
+    },
+    {
+        "id":  4884,
+        "summary":  "Certificate Services imported a certificate into its database.",
+        "category": "Object Access",
+        "subcategory": "Certification Services",
+        "subcategory-GUID": "0CCE9221-69AE-11D9-BED3-505054503030",
+        "type": "-"
+    },
+    {
+        "id":  4885,
+        "summary":  "The audit filter for Certificate Services changed.",
+        "category": "Object Access",
+        "subcategory": "Certification Services",
+        "subcategory-GUID": "0CCE9221-69AE-11D9-BED3-505054503030",
+        "type": "-"
+    },
+    {
+        "id":  4886,
+        "summary":  "Certificate Services received a certificate request.",
+        "category": "Object Access",
+        "subcategory": "Certification Services",
+        "subcategory-GUID": "0CCE9221-69AE-11D9-BED3-505054503030",
+        "type": "-"
+    },
+    {
+        "id":  4887,
+        "summary":  "Certificate Services approved a certificate request and issued a certificate.",
+        "category": "Object Access",
+        "subcategory": "Certification Services",
+        "subcategory-GUID": "0CCE9221-69AE-11D9-BED3-505054503030",
+        "type": "-"
+    },
+    {
+        "id":  4888,
+        "summary":  "Certificate Services denied a certificate request.",
+        "category": "Object Access",
+        "subcategory": "Certification Services",
+        "subcategory-GUID": "0CCE9221-69AE-11D9-BED3-505054503030",
+        "type": "-"
+    },
+    {
+        "id":  4889,
+        "summary":  "Certificate Services set the status of a certificate request to pending.",
+        "category": "Object Access",
+        "subcategory": "Certification Services",
+        "subcategory-GUID": "0CCE9221-69AE-11D9-BED3-505054503030",
+        "type": "-"
+    },
+    {
+        "id":  4890,
+        "summary":  "The certificate manager settings for Certificate Services changed.",
+        "category": "Object Access",
+        "subcategory": "Certification Services",
+        "subcategory-GUID": "0CCE9221-69AE-11D9-BED3-505054503030",
+        "type": "-"
+    },
+    {
+        "id":  4891,
+        "summary":  "A configuration entry changed in Certificate Services.",
+        "category": "Object Access",
+        "subcategory": "Certification Services",
+        "subcategory-GUID": "0CCE9221-69AE-11D9-BED3-505054503030",
+        "type": "-"
+    },
+    {
+        "id":  4892,
+        "summary":  "A property of Certificate Services changed.",
+        "category": "Object Access",
+        "subcategory": "Certification Services",
+        "subcategory-GUID": "0CCE9221-69AE-11D9-BED3-505054503030",
+        "type": "-"
+    },
+    {
+        "id":  4893,
+        "summary":  "Certificate Services archived a key.",
+        "category": "Object Access",
+        "subcategory": "Certification Services",
+        "subcategory-GUID": "0CCE9221-69AE-11D9-BED3-505054503030",
+        "type": "-"
+    },
+    {
+        "id":  4894,
+        "summary":  "Certificate Services imported and archived a key.",
+        "category": "Object Access",
+        "subcategory": "Certification Services",
+        "subcategory-GUID": "0CCE9221-69AE-11D9-BED3-505054503030",
+        "type": "-"
+    },
+    {
+        "id":  4895,
+        "summary":  "Certificate Services published the CA certificate to Active Directory Domain Services.",
+        "category": "Object Access",
+        "subcategory": "Certification Services",
+        "subcategory-GUID": "0CCE9221-69AE-11D9-BED3-505054503030",
+        "type": "-"
+    },
+    {
+        "id":  4896,
+        "summary":  "One or more rows have been deleted from the certificate database.",
+        "category": "Object Access",
+        "subcategory": "Certification Services",
+        "subcategory-GUID": "0CCE9221-69AE-11D9-BED3-505054503030",
+        "type": "-"
+    },
+    {
+        "id":  4897,
+        "summary":  "Role separation enabled:\t%1",
+        "category": "Object Access",
+        "subcategory": "Certification Services",
+        "subcategory-GUID": "0CCE9221-69AE-11D9-BED3-505054503030",
+        "type": "-"
+    },
+    {
+        "id":  4898,
+        "summary":  "Certificate Services loaded a template.",
+        "category": "Object Access",
+        "subcategory": "Certification Services",
+        "subcategory-GUID": "0CCE9221-69AE-11D9-BED3-505054503030",
+        "type": "-"
+    },
+    {
+        "id":  4899,
+        "summary":  "A Certificate Services template was updated."
+    },
+    {
+        "id":  4900,
+        "summary":  "Certificate Services template security was updated."
+    },
+    {
+        "id":  4902,
+        "summary":  "The Per-user audit policy table was created.",
+        "category": "Policy Change",
+        "subcategory": "Audit Policy Change",
+        "subcategory-GUID": "0CCE922F-69AE-11D9-BED3-505054503030",
+        "type": "S"
+    },
+    {
+        "id":  4904,
+        "summary":  "An attempt was made to register a security event source.",
+        "category": "Policy Change",
+        "subcategory": "Audit Policy Change",
+        "subcategory-GUID": "0CCE922F-69AE-11D9-BED3-505054503030",
+        "type": "S"
+    },
+    {
+        "id":  4905,
+        "summary":  "An attempt was made to unregister a security event source.",
+        "category": "Policy Change",
+        "subcategory": "Audit Policy Change",
+        "subcategory-GUID": "0CCE922F-69AE-11D9-BED3-505054503030",
+        "type": "S"
+    },
+    {
+        "id":  4906,
+        "summary":  "The CrashOnAuditFail value has changed.",
+        "category": "Policy Change",
+        "subcategory": "Audit Policy Change",
+        "subcategory-GUID": "0CCE922F-69AE-11D9-BED3-505054503030",
+        "type": "S"
+    },
+    {
+        "id":  4907,
+        "summary":  "Auditing settings on object were changed.",
+        "category": "Policy Change",
+        "subcategory": "Audit Policy Change",
+        "subcategory-GUID": "0CCE922F-69AE-11D9-BED3-505054503030",
+        "type": "S"
+    },
+    {
+        "id":  4908,
+        "summary":  "Special Groups Logon table modified.",
+        "category": "Policy Change",
+        "subcategory": "Audit Policy Change",
+        "subcategory-GUID": "0CCE922F-69AE-11D9-BED3-505054503030",
+        "type": "S"
+    },
+    {
+        "id":  4909,
+        "summary":  "The local policy settings for the TBS were changed.",
+        "category": "Policy Change",
+        "subcategory": "Other Policy Change Events",
+        "subcategory-GUID": "0CCE9234-69AE-11D9-BED3-505054503030",
+        "type": "-"
+    },
+    {
+        "id":  4910,
+        "summary":  "The group policy settings for the TBS were changed.",
+        "category": "Policy Change",
+        "subcategory": "Other Policy Change Events",
+        "subcategory-GUID": "0CCE9234-69AE-11D9-BED3-505054503030",
+        "type": "-"
+    },
+    {
+        "id":  4911,
+        "summary":  "Resource attributes of the object were changed.",
+        "category": "Policy Change",
+        "subcategory": "Authorization Policy Change",
+        "subcategory-GUID": "0CCE9231-69AE-11D9-BED3-505054503030",
+        "type": "S"
+    },
+    {
+        "id":  4912,
+        "summary":  "Per User Audit Policy was changed.",
+        "category": "Policy Change",
+        "subcategory": "Audit Policy Change",
+        "subcategory-GUID": "0CCE922F-69AE-11D9-BED3-505054503030",
+        "type": "S"
+    },
+    {
+        "id":  4913,
+        "summary":  "Central Access Policy on the object was changed.",
+        "category": "Policy Change",
+        "subcategory": "Authorization Policy Change",
+        "subcategory-GUID": "0CCE9231-69AE-11D9-BED3-505054503030",
+        "type": "S"
+    },
+    {
+        "id":  4928,
+        "summary":  "An Active Directory replica source naming context was established.",
+        "category": "DS Access",
+        "subcategory": "Detailed Directory Service Replication",
+        "subcategory-GUID": "0CCE923E-69AE-11D9-BED3-505054503030",
+        "type": "S,F"
+    },
+    {
+        "id":  4929,
+        "summary":  "An Active Directory replica source naming context was removed.",
+        "category": "DS Access",
+        "subcategory": "Detailed Directory Service Replication",
+        "subcategory-GUID": "0CCE923E-69AE-11D9-BED3-505054503030",
+        "type": "S,F"
+    },
+    {
+        "id":  4930,
+        "summary":  "An Active Directory replica source naming context was modified.",
+        "category": "DS Access",
+        "subcategory": "Detailed Directory Service Replication",
+        "subcategory-GUID": "0CCE923E-69AE-11D9-BED3-505054503030",
+        "type": "S,F"
+    },
+    {
+        "id":  4931,
+        "summary":  "An Active Directory replica destination naming context was modified.",
+        "category": "DS Access",
+        "subcategory": "Detailed Directory Service Replication",
+        "subcategory-GUID": "0CCE923E-69AE-11D9-BED3-505054503030",
+        "type": "S,F"
+    },
+    {
+        "id":  4932,
+        "summary":  "Synchronization of a replica of an Active Directory naming context has begun.",
+        "category": "DS Access",
+        "subcategory": "Detailed Directory Service Replication",
+        "subcategory-GUID": "0CCE923D-69AE-11D9-BED3-505054503030",
+        "type": "S"
+    },
+    {
+        "id":  4933,
+        "summary":  "Synchronization of a replica of an Active Directory naming context has ended.",
+        "category": "DS Access",
+        "subcategory": "Detailed Directory Service Replication",
+        "subcategory-GUID": "0CCE923D-69AE-11D9-BED3-505054503030",
+        "type": "S,F"
+    },
+    {
+        "id":  4934,
+        "summary":  "Attributes of an Active Directory object were replicated.",
+        "category": "DS Access",
+        "subcategory": "Detailed Directory Service Replication",
+        "subcategory-GUID": "0CCE923E-69AE-11D9-BED3-505054503030",
+        "type": "S"
+    },
+    {
+        "id":  4935,
+        "summary":  "Replication failure begins.",
+        "category": "DS Access",
+        "subcategory": "Detailed Directory Service Replication",
+        "subcategory-GUID": "0CCE923E-69AE-11D9-BED3-505054503030",
+        "type": "F"
+    },
+    {
+        "id":  4936,
+        "summary":  "Replication failure ends.",
+        "category": "DS Access",
+        "subcategory": "Detailed Directory Service Replication",
+        "subcategory-GUID": "0CCE923E-69AE-11D9-BED3-505054503030",
+        "type": "S"
+    },
+    {
+        "id":  4937,
+        "summary":  "A lingering object was removed from a replica.",
+        "category": "DS Access",
+        "subcategory": "Detailed Directory Service Replication",
+        "subcategory-GUID": "0CCE923E-69AE-11D9-BED3-505054503030",
+        "type": "S"
+    },
+    {
+        "id":  4944,
+        "summary":  "The following policy was active when the Windows Firewall started.",
+        "category": "Policy Change",
+        "subcategory": "MPSSVC Rule-Level Policy Change",
+        "subcategory-GUID": "0CCE9232-69AE-11D9-BED3-505054503030",
+        "type": "S"
+    },
+    {
+        "id":  4945,
+        "summary":  "A rule was listed when the Windows Firewall started.",
+        "category": "Policy Change",
+        "subcategory": "MPSSVC Rule-Level Policy Change",
+        "subcategory-GUID": "0CCE9232-69AE-11D9-BED3-505054503030",
+        "type": "S"
+    },
+    {
+        "id":  4946,
+        "summary":  "A change was made to the Windows Firewall exception list. A rule was added.",
+        "category": "Policy Change",
+        "subcategory": "MPSSVC Rule-Level Policy Change",
+        "subcategory-GUID": "0CCE9232-69AE-11D9-BED3-505054503030",
+        "type": "S"
+    },
+    {
+        "id":  4947,
+        "summary":  "A change was made to the Windows Firewall exception list. A rule was modified.",
+        "category": "Policy Change",
+        "subcategory": "MPSSVC Rule-Level Policy Change",
+        "subcategory-GUID": "0CCE9232-69AE-11D9-BED3-505054503030",
+        "type": "S"
+    },
+    {
+        "id":  4948,
+        "summary":  "A change was made to the Windows Firewall exception list. A rule was deleted.",
+        "category": "Policy Change",
+        "subcategory": "MPSSVC Rule-Level Policy Change",
+        "subcategory-GUID": "0CCE9232-69AE-11D9-BED3-505054503030",
+        "type": "S"
+    },
+    {
+        "id":  4949,
+        "summary":  "Windows Firewall settings were restored to the default values.",
+        "category": "Policy Change",
+        "subcategory": "MPSSVC Rule-Level Policy Change",
+        "subcategory-GUID": "0CCE9232-69AE-11D9-BED3-505054503030",
+        "type": "S"
+    },
+    {
+        "id":  4950,
+        "summary":  "A Windows Firewall setting was changed.",
+        "category": "Policy Change",
+        "subcategory": "MPSSVC Rule-Level Policy Change",
+        "subcategory-GUID": "0CCE9232-69AE-11D9-BED3-505054503030",
+        "type": "S"
+    },
+    {
+        "id":  4951,
+        "summary":  "Windows Firewall ignored a rule because its major version number is not recognized.",
+        "category": "Policy Change",
+        "subcategory": "MPSSVC Rule-Level Policy Change",
+        "subcategory-GUID": "0CCE9232-69AE-11D9-BED3-505054503030",
+        "type": "F"
+    },
+    {
+        "id":  4952,
+        "summary":  "Windows Firewall ignored parts of a rule because its minor version number is not recognized. Other parts of the rule will be enforced.",
+        "category": "Policy Change",
+        "subcategory": "MPSSVC Rule-Level Policy Change",
+        "subcategory-GUID": "0CCE9232-69AE-11D9-BED3-505054503030",
+        "type": "F"
+    },
+    {
+        "id":  4953,
+        "summary":  "Windows Firewall ignored a rule because it could not be parsed.",
+        "category": "Policy Change",
+        "subcategory": "MPSSVC Rule-Level Policy Change",
+        "subcategory-GUID": "0CCE9232-69AE-11D9-BED3-505054503030",
+        "type": "F"
+    },
+    {
+        "id":  4954,
+        "summary":  "Group Policy settings for Windows Firewall were changed, and the new settings were applied.",
+        "category": "Policy Change",
+        "subcategory": "MPSSVC Rule-Level Policy Change",
+        "subcategory-GUID": "0CCE9232-69AE-11D9-BED3-505054503030",
+        "type": "S"
+    },
+    {
+        "id":  4956,
+        "summary":  "Windows Firewall changed the active profile.",
+        "category": "Policy Change",
+        "subcategory": "MPSSVC Rule-Level Policy Change",
+        "subcategory-GUID": "0CCE9232-69AE-11D9-BED3-505054503030",
+        "type": "S"
+    },
+    {
+        "id":  4957,
+        "summary":  "Windows Firewall did not apply the following rule:",
+        "category": "Policy Change",
+        "subcategory": "MPSSVC Rule-Level Policy Change",
+        "subcategory-GUID": "0CCE9232-69AE-11D9-BED3-505054503030",
+        "type": "S"
+    },
+    {
+        "id":  4958,
+        "summary":  "Windows Firewall did not apply the following rule because the rule referred to items not configured on this computer:",
+        "category": "Policy Change",
+        "subcategory": "MPSSVC Rule-Level Policy Change",
+        "subcategory-GUID": "0CCE9232-69AE-11D9-BED3-505054503030",
+        "type": "S"
+    },
+    {
+        "id":  4960,
+        "summary":  "IPsec dropped an inbound packet that failed an integrity check. If this problem persists, it could indicate a network issue or that packets are being modified in transit to this computer. Verify that the packets sent from the remote computer are the same as those received by this computer. This error might also indicate interoperability problems with other IPsec implementations.",
+        "category": "System",
+        "subcategory": "IPsec Driver",
+        "subcategory-GUID": "0CCE9213-69AE-11D9-BED3-505054503030",
+        "type": "S"
+    },
+    {
+        "id":  4961,
+        "summary":  "IPsec dropped an inbound packet that failed a replay check. If this problem persists, it could indicate a replay attack against this computer.",
+        "category": "System",
+        "subcategory": "IPsec Driver",
+        "subcategory-GUID": "0CCE9213-69AE-11D9-BED3-505054503030",
+        "type": "S"
+    },
+    {
+        "id":  4962,
+        "summary":  "IPsec dropped an inbound packet that failed a replay check. The inbound packet had too low a sequence number to ensure it was not a replay.",
+        "category": "System",
+        "subcategory": "IPsec Driver",
+        "subcategory-GUID": "0CCE9213-69AE-11D9-BED3-505054503030",
+        "type": "S"
+    },
+    {
+        "id":  4963,
+        "summary":  "IPsec dropped an inbound clear text packet that should have been secured. If the remote computer is configured with a Request Outbound IPsec policy, this might be benign and expected.  This can also be caused by the remote computer changing its IPsec policy without informing this computer. This could also be a spoofing attack attempt.",
+        "category": "System",
+        "subcategory": "IPsec Driver",
+        "subcategory-GUID": "0CCE9213-69AE-11D9-BED3-505054503030",
+        "type": "S"
+    },
+    {
+        "id":  4964,
+        "summary":  "Special groups have been assigned to a new logon.",
+        "category": "Logon/Logoff",
+        "subcategory": "Special Logon",
+        "subcategory-GUID": "0CCE921B-69AE-11D9-BED3-505054503030",
+        "type": "S"
+    },
+    {
+        "id":  4965,
+        "summary":  "IPsec received a packet from a remote computer with an incorrect Security Parameter Index (SPI). This is usually caused by malfunctioning hardware that is corrupting packets. If these errors persist, verify that the packets sent from the remote computer are the same as those received by this computer. This error might also indicate interoperability problems with other IPsec implementations. In that case, if connectivity is not impeded, then these events can be ignored.",
+        "category": "System",
+        "subcategory": "IPsec Driver",
+        "subcategory-GUID": "0CCE9213-69AE-11D9-BED3-505054503030",
+        "type": "S"
+    },
+    {
+        "id":  4976,
+        "summary":  "During main mode negotiation, IPsec received an invalid negotiation packet. If this problem persists, it could indicate a network issue or an attempt to modify or replay this negotiation.",
+        "category": "Logon/Logoff",
+        "subcategory": "IPsec Main Mode",
+        "subcategory-GUID": "0CCE9218-69AE-11D9-BED3-505054503030",
+        "type": "S"
+    },
+    {
+        "id":  4977,
+        "summary":  "During quick mode negotiation, IPsec received an invalid negotiation packet. If this problem persists, it could indicate a network issue or an attempt to modify or replay this negotiation.",
+        "category": "Logon/Logoff",
+        "subcategory": "IPsec Quick Mode",
+        "subcategory-GUID": "0CCE9219-69AE-11D9-BED3-505054503030",
+        "type": "S"
+    },
+    {
+        "id":  4978,
+        "summary":  "During extended mode negotiation, IPsec received an invalid negotiation packet. If this problem persists, it could indicate a network issue or an attempt to modify or replay this negotiation.",
+        "category": "Logon/Logoff",
+        "subcategory": "IPsec Extended Mode",
+        "subcategory-GUID": "0CCE921A-69AE-11D9-BED3-505054503030",
+        "type": "S"
+    },
+    {
+        "id":  4979,
+        "summary":  "IPsec main mode and extended mode security associations were established.",
+        "category": "Logon/Logoff",
+        "subcategory": "IPsec Extended Mode",
+        "subcategory-GUID": "0CCE921A-69AE-11D9-BED3-505054503030",
+        "type": "S"
+    },
+    {
+        "id":  4980,
+        "summary":  "IPsec main mode and extended mode security associations were established.",
+        "category": "Logon/Logoff",
+        "subcategory": "IPsec Extended Mode",
+        "subcategory-GUID": "0CCE921A-69AE-11D9-BED3-505054503030",
+        "type": "S"
+    },
+    {
+        "id":  4981,
+        "summary":  "IPsec main mode and extended mode security associations were established.",
+        "category": "Logon/Logoff",
+        "subcategory": "IPsec Extended Mode",
+        "subcategory-GUID": "0CCE921A-69AE-11D9-BED3-505054503030",
+        "type": "S"
+    },
+    {
+        "id":  4982,
+        "summary":  "IPsec main mode and extended mode security associations were established.",
+        "category": "Logon/Logoff",
+        "subcategory": "IPsec Extended Mode",
+        "subcategory-GUID": "0CCE921A-69AE-11D9-BED3-505054503030",
+        "type": "S"
+    },
+    {
+        "id":  4983,
+        "summary":  "An IPsec extended mode negotiation failed. The corresponding main mode security association has been deleted.",
+        "category": "Logon/Logoff",
+        "subcategory": "IPsec Extended Mode",
+        "subcategory-GUID": "0CCE921A-69AE-11D9-BED3-505054503030",
+        "type": "S"
+    },
+    {
+        "id":  4984,
+        "summary":  "An IPsec extended mode negotiation failed. The corresponding main mode security association has been deleted.",
+        "category": "Logon/Logoff",
+        "subcategory": "IPsec Extended Mode",
+        "subcategory-GUID": "0CCE921A-69AE-11D9-BED3-505054503030",
+        "type": "S"
+    },
+    {
+        "id":  4985,
+        "summary":  "The state of a transaction has changed.",
+        "category": "Object Access,Privilege Use",
+        "subcategory": "File System,Non Sensitive Privilege Use,Sensitive Privilege Use,Other Privilege Use Events",
+        "subcategory-GUID": "0CCE921D-69AE-11D9-BED3-505054503030,0CCE9229-69AE-11D9-BED3-505054503030,0CCE9228-69AE-11D9-BED3-505054503030,0CCE922A-69AE-11D9-BED3-505054503030",
+        "type": "S"
+    },
+    {
+        "id":  5024,
+        "summary":  "The Windows Firewall service started successfully.",
+        "category": "System",
+        "subcategory": "Other System Events",
+        "subcategory-GUID": "0CCE9214-69AE-11D9-BED3-505054503030",
+        "type": "S"
+    },
+    {
+        "id":  5025,
+        "summary":  "The Windows Firewall service was stopped.",
+        "category": "System",
+        "subcategory": "Other System Events",
+        "subcategory-GUID": "0CCE9214-69AE-11D9-BED3-505054503030",
+        "type": "S"
+    },
+    {
+        "id":  5027,
+        "summary":  "The Windows Firewall service was unable to retrieve the security policy from the local storage. Windows Firewall will continue to enforce the current policy.",
+        "category": "System",
+        "subcategory": "Other System Events",
+        "subcategory-GUID": "0CCE9214-69AE-11D9-BED3-505054503030",
+        "type": "F"
+    },
+    {
+        "id":  5028,
+        "summary":  "Windows Firewall was unable to parse the new security policy. Windows Firewall will continue to enforce the current policy.",
+        "category": "System",
+        "subcategory": "Other System Events",
+        "subcategory-GUID": "0CCE9214-69AE-11D9-BED3-505054503030",
+        "type": "F"
+    },
+    {
+        "id":  5029,
+        "summary":  "The Windows Firewall service failed to initialize the driver. Windows Firewall will continue to enforce the current policy.",
+        "category": "System",
+        "subcategory": "Other System Events",
+        "subcategory-GUID": "0CCE9214-69AE-11D9-BED3-505054503030",
+        "type": "F"
+    },
+    {
+        "id":  5030,
+        "summary":  "The Windows Firewall service failed to start.",
+        "category": "System",
+        "subcategory": "Other System Events",
+        "subcategory-GUID": "0CCE9214-69AE-11D9-BED3-505054503030",
+        "type": "F"
+    },
+    {
+        "id":  5031,
+        "summary":  "Windows Firewall blocked an application from accepting incoming connections on the network.",
+        "category": "Object Access",
+        "subcategory": "Filtering Platform Connection",
+        "subcategory-GUID": "0CCE9226-69AE-11D9-BED3-505054503030",
+        "type": "F"
+    },
+    {
+        "id":  5032,
+        "summary":  "Windows Firewall was unable to notify the user that it blocked an application from accepting incoming connections on the network.",
+        "category": "System",
+        "subcategory": "Other System Events",
+        "subcategory-GUID": "0CCE9214-69AE-11D9-BED3-505054503030",
+        "type": "F"
+    },
+    {
+        "id":  5033,
+        "summary":  "The Windows Firewall Driver started successfully.",
+        "category": "System",
+        "subcategory": "Other System Events",
+        "subcategory-GUID": "0CCE9214-69AE-11D9-BED3-505054503030",
+        "type": "S"
+    },
+    {
+        "id":  5034,
+        "summary":  "The Windows Firewall Driver was stopped.",
+        "category": "System",
+        "subcategory": "Other System Events",
+        "subcategory-GUID": "0CCE9214-69AE-11D9-BED3-505054503030",
+        "type": "S"
+    },
+    {
+        "id":  5035,
+        "summary":  "The Windows Firewall Driver failed to start.",
+        "category": "System",
+        "subcategory": "Other System Events",
+        "subcategory-GUID": "0CCE9214-69AE-11D9-BED3-505054503030",
+        "type": "F"
+    },
+    {
+        "id":  5037,
+        "summary":  "The Windows Firewall Driver detected a critical runtime error, terminating.",
+        "category": "System",
+        "subcategory": "Other System Events",
+        "subcategory-GUID": "0CCE9214-69AE-11D9-BED3-505054503030",
+        "type": "F"
+    },
+    {
+        "id":  5038,
+        "summary":  "Code integrity determined that the image hash of a file is not valid.  The file could be corrupt due to unauthorized modification or the invalid hash could indicate a potential disk device error.",
+        "category": "System",
+        "subcategory": "System Integrity",
+        "subcategory-GUID": "0CCE9212-69AE-11D9-BED3-505054503030",
+        "type": "F"
+    },
+    {
+        "id":  5039,
+        "summary":  "A registry key was virtualized.",
+        "category": "Object Access",
+        "subcategory": "Registry",
+        "subcategory-GUID": "0CCE921E-69AE-11D9-BED3-505054503030",
+        "type": "-"
+    },
+    {
+        "id":  5040,
+        "summary":  "A change was made to IPsec settings. An authentication set was added.",
+        "category": "Policy Change",
+        "subcategory": "Filtering Platform Policy Change",
+        "subcategory-GUID": "0CCE9233-69AE-11D9-BED3-505054503030",
+        "type": "S"
+    },
+    {
+        "id":  5041,
+        "summary":  "A change was made to IPsec settings. An authentication set was modified.",
+        "category": "Policy Change",
+        "subcategory": "Filtering Platform Policy Change",
+        "subcategory-GUID": "0CCE9233-69AE-11D9-BED3-505054503030",
+        "type": "S"
+    },
+    {
+        "id":  5042,
+        "summary":  "A change was made to IPsec settings. An authentication set was deleted.",
+        "category": "Policy Change",
+        "subcategory": "Filtering Platform Policy Change",
+        "subcategory-GUID": "0CCE9233-69AE-11D9-BED3-505054503030",
+        "type": "S"
+    },
+    {
+        "id":  5043,
+        "summary":  "A change was made to IPsec settings. A connection security rule was added.",
+        "category": "Policy Change",
+        "subcategory": "Filtering Platform Policy Change",
+        "subcategory-GUID": "0CCE9233-69AE-11D9-BED3-505054503030",
+        "type": "S"
+    },
+    {
+        "id":  5044,
+        "summary":  "A change was made to IPsec settings. A connection security rule was modified.",
+        "category": "Policy Change",
+        "subcategory": "Filtering Platform Policy Change",
+        "subcategory-GUID": "0CCE9233-69AE-11D9-BED3-505054503030",
+        "type": "S"
+    },
+    {
+        "id":  5045,
+        "summary":  "A change was made to IPsec settings. A connection security rule was deleted.",
+        "category": "Policy Change",
+        "subcategory": "Filtering Platform Policy Change",
+        "subcategory-GUID": "0CCE9233-69AE-11D9-BED3-505054503030",
+        "type": "S"
+    },
+    {
+        "id":  5046,
+        "summary":  "A change was made to IPsec settings. A crypto set was added.",
+        "category": "Policy Change",
+        "subcategory": "Filtering Platform Policy Change",
+        "subcategory-GUID": "0CCE9233-69AE-11D9-BED3-505054503030",
+        "type": "S"
+    },
+    {
+        "id":  5047,
+        "summary":  "A change was made to IPsec settings. A crypto set was modified.",
+        "category": "Policy Change",
+        "subcategory": "Filtering Platform Policy Change",
+        "subcategory-GUID": "0CCE9233-69AE-11D9-BED3-505054503030",
+        "type": "S"
+    },
+    {
+        "id":  5048,
+        "summary":  "A change was made to IPsec settings. A crypto set was deleted.",
+        "category": "Policy Change",
+        "subcategory": "Filtering Platform Policy Change",
+        "subcategory-GUID": "0CCE9233-69AE-11D9-BED3-505054503030",
+        "type": "S"
+    },
+    {
+        "id":  5049,
+        "summary":  "An IPsec security association was deleted.",
+        "category": "Logon/Logoff",
+        "subcategory": "IPsec Main Mode",
+        "subcategory-GUID": "0CCE9218-69AE-11D9-BED3-505054503030",
+        "type": "S"
+    },
+    {
+        "id":  5050,
+        "summary":  "An attempt to programmatically disable Windows Firewall using a call to INetFwProfile.FirewallEnabled(FALSE) interface was rejected because this API is not supported on this version of Windows. This is most likely due to a program that is incompatible with this version of Windows. Please contact the program\u0027s manufacturer to make sure you have a compatible program version."
+    },
+    {
+        "id":  5051,
+        "summary":  "A file was virtualized.",
+        "category": "Object Access",
+        "subcategory": "File System",
+        "subcategory-GUID": "0CCE921D-69AE-11D9-BED3-505054503030",
+        "type": "-"
+    },
+    {
+        "id":  5056,
+        "summary":  "A cryptographic self test was performed.",
+        "category": "System",
+        "subcategory": "System Integrity",
+        "subcategory-GUID": "0CCE9212-69AE-11D9-BED3-505054503030",
+        "type": "S"
+    },
+    {
+        "id":  5057,
+        "summary":  "A cryptographic primitive operation failed.",
+        "category": "System",
+        "subcategory": "System Integrity",
+        "subcategory-GUID": "0CCE9212-69AE-11D9-BED3-505054503030",
+        "type": "F"
+    },
+    {
+        "id":  5058,
+        "summary":  "Key file operation.",
+        "category": "System",
+        "subcategory": "Other System Events",
+        "subcategory-GUID": "0CCE9214-69AE-11D9-BED3-505054503030",
+        "type": "S,F"
+    },
+    {
+        "id":  5059,
+        "summary":  "Key migration operation.",
+        "category": "System",
+        "subcategory": "Other System Events",
+        "subcategory-GUID": "0CCE9214-69AE-11D9-BED3-505054503030",
+        "type": "S,F"
+    },
+    {
+        "id":  5060,
+        "summary":  "Verification operation failed.",
+        "category": "System",
+        "subcategory": "System Integrity",
+        "subcategory-GUID": "0CCE9212-69AE-11D9-BED3-505054503030",
+        "type": "F"
+    },
+    {
+        "id":  5061,
+        "summary":  "Cryptographic operation.",
+        "category": "System",
+        "subcategory": "System Integrity",
+        "subcategory-GUID": "0CCE9212-69AE-11D9-BED3-505054503030",
+        "type": "S,F"
+    },
+    {
+        "id":  5062,
+        "summary":  "A kernel-mode cryptographic self test was performed.",
+        "category": "System",
+        "subcategory": "System Integrity",
+        "subcategory-GUID": "0CCE9212-69AE-11D9-BED3-505054503030",
+        "type": "S"
+    },
+    {
+        "id":  5063,
+        "summary":  "A cryptographic provider operation was attempted.",
+        "category": "Policy Change",
+        "subcategory": "Other Policy Change Events",
+        "subcategory-GUID": "0CCE9234-69AE-11D9-BED3-505054503030",
+        "type": "S,F"
+    },
+    {
+        "id":  5064,
+        "summary":  "A cryptographic context operation was attempted.",
+        "category": "Policy Change",
+        "subcategory": "Other Policy Change Events",
+        "subcategory-GUID": "0CCE9234-69AE-11D9-BED3-505054503030",
+        "type": "S,F"
+    },
+    {
+        "id":  5065,
+        "summary":  "A cryptographic context modification was attempted.",
+        "category": "Policy Change",
+        "subcategory": "Other Policy Change Events",
+        "subcategory-GUID": "0CCE9234-69AE-11D9-BED3-505054503030",
+        "type": "S,F"
+    },
+    {
+        "id":  5066,
+        "summary":  "A cryptographic function operation was attempted.",
+        "category": "Policy Change",
+        "subcategory": "Other Policy Change Events",
+        "subcategory-GUID": "0CCE9234-69AE-11D9-BED3-505054503030",
+        "type": "S,F"
+    },
+    {
+        "id":  5067,
+        "summary":  "A cryptographic function modification was attempted.",
+        "category": "Policy Change",
+        "subcategory": "Other Policy Change Events",
+        "subcategory-GUID": "0CCE9234-69AE-11D9-BED3-505054503030",
+        "type": "S,F"
+    },
+    {
+        "id":  5068,
+        "summary":  "A cryptographic function provider operation was attempted.",
+        "category": "Policy Change",
+        "subcategory": "Other Policy Change Events",
+        "subcategory-GUID": "0CCE9234-69AE-11D9-BED3-505054503030",
+        "type": "S,F"
+    },
+    {
+        "id":  5069,
+        "summary":  "A cryptographic function property operation was attempted.",
+        "category": "Policy Change",
+        "subcategory": "Other Policy Change Events",
+        "subcategory-GUID": "0CCE9234-69AE-11D9-BED3-505054503030",
+        "type": "S,F"
+    },
+    {
+        "id":  5070,
+        "summary":  "A cryptographic function property modification was attempted.",
+        "category": "Policy Change",
+        "subcategory": "Other Policy Change Events",
+        "subcategory-GUID": "0CCE9234-69AE-11D9-BED3-505054503030",
+        "type": "S,F"
+    },
+    {
+        "id":  5071,
+        "summary":  "Key access denied by Microsoft key distribution service."
+    },
+    {
+        "id":  5120,
+        "summary":  "OCSP Responder Service Started."
+    },
+    {
+        "id":  5121,
+        "summary":  "OCSP Responder Service Stopped."
+    },
+    {
+        "id":  5122,
+        "summary":  "A Configuration entry changed in the OCSP Responder Service."
+    },
+    {
+        "id":  5123,
+        "summary":  "A configuration entry changed in the OCSP Responder Service."
+    },
+    {
+        "id":  5124,
+        "summary":  "A security setting was updated on OCSP Responder Service."
+    },
+    {
+        "id":  5125,
+        "summary":  "A request was submitted to OCSP Responder Service. "
+    },
+    {
+        "id":  5126,
+        "summary":  "Signing Certificate was automatically updated by the OCSP Responder Service."
+    },
+    {
+        "id":  5127,
+        "summary":  "The OCSP Revocation Provider successfully updated the revocation information."
+    },
+    {
+        "id":  5136,
+        "summary":  "A directory service object was modified.",
+        "category": "DS Access",
+        "subcategory": "Directory Service Changes",
+        "subcategory-GUID": "0CCE923C-69AE-11D9-BED3-505054503030",
+        "type": "S"
+    },
+    {
+        "id":  5137,
+        "summary":  "A directory service object was created.",
+        "category": "DS Access",
+        "subcategory": "Directory Service Changes",
+        "subcategory-GUID": "0CCE923C-69AE-11D9-BED3-505054503030",
+        "type": "S"
+    },
+    {
+        "id":  5138,
+        "summary":  "A directory service object was undeleted.",
+        "category": "DS Access",
+        "subcategory": "Directory Service Changes",
+        "subcategory-GUID": "0CCE923C-69AE-11D9-BED3-505054503030",
+        "type": "S"
+    },
+    {
+        "id":  5139,
+        "summary":  "A directory service object was moved.",
+        "category": "DS Access",
+        "subcategory": "Directory Service Changes",
+        "subcategory-GUID": "0CCE923C-69AE-11D9-BED3-505054503030",
+        "type": "S"
+    },
+    {
+        "id":  5140,
+        "summary":  "A network share object was accessed.",
+        "category": "Object Access",
+        "subcategory": "File Share",
+        "subcategory-GUID": "0CCE9224-69AE-11D9-BED3-505054503030",
+        "type": "S,F"
+    },
+    {
+        "id":  5141,
+        "summary":  "A directory service object was deleted.",
+        "category": "DS Access",
+        "subcategory": "Directory Service Changes",
+        "subcategory-GUID": "0CCE923C-69AE-11D9-BED3-505054503030",
+        "type": "S"
+    },
+    {
+        "id":  5142,
+        "summary":  "A network share object was added.",
+        "category": "Object Access",
+        "subcategory": "File Share",
+        "subcategory-GUID": "0CCE9224-69AE-11D9-BED3-505054503030",
+        "type": "S"
+    },
+    {
+        "id":  5143,
+        "summary":  "A network share object was modified.",
+        "category": "Object Access",
+        "subcategory": "File Share",
+        "subcategory-GUID": "0CCE9224-69AE-11D9-BED3-505054503030",
+        "type": "S"
+    },
+    {
+        "id":  5144,
+        "summary":  "A network share object was deleted.",
+        "category": "Object Access",
+        "subcategory": "File Share",
+        "subcategory-GUID": "0CCE9224-69AE-11D9-BED3-505054503030",
+        "type": "S"
+    },
+    {
+        "id":  5145,
+        "summary":  "A network share object was checked to see whether client can be granted desired access.",
+        "category": "Object Access",
+        "subcategory": "Detailed File Share",
+        "subcategory-GUID": "0CCE9244-69AE-11D9-BED3-505054503030",
+        "type": "S,F"
+    },
+    {
+        "id":  5146,
+        "summary":  "The Windows Filtering Platform has blocked a packet."
+    },
+    {
+        "id":  5147,
+        "summary":  "A more restrictive Windows Filtering Platform filter has blocked a packet."
+    },
+    {
+        "id":  5148,
+        "summary":  "The Windows Filtering Platform has detected a DoS attack and entered a defensive mode; packets associated with this attack will be discarded.",
+        "category": "Object Access",
+        "subcategory": "Other Object Access Events",
+        "subcategory-GUID": "0CCE9227-69AE-11D9-BED3-505054503030",
+        "type": "F"
+    },
+    {
+        "id":  5149,
+        "summary":  "The DoS attack has subsided and normal processing is being resumed.",
+        "category": "Object Access",
+        "subcategory": "Other Object Access Events",
+        "subcategory-GUID": "0CCE9227-69AE-11D9-BED3-505054503030",
+        "type": "F"
+    },
+    {
+        "id":  5150,
+        "summary":  "The Windows Filtering Platform has blocked a packet.",
+        "category": "Object Access",
+        "subcategory": "Filtering Platform Connection",
+        "subcategory-GUID": "0CCE9226-69AE-11D9-BED3-505054503030",
+        "type": "-"
+    },
+    {
+        "id":  5151,
+        "summary":  "A more restrictive Windows Filtering Platform filter has blocked a packet.",
+        "category": "Object Access",
+        "subcategory": "Filtering Platform Connection",
+        "subcategory-GUID": "0CCE9226-69AE-11D9-BED3-505054503030",
+        "type": "-"
+    },
+    {
+        "id":  5152,
+        "summary":  "The Windows Filtering Platform has blocked a packet.",
+        "category": "Object Access",
+        "subcategory": "Filtering Platform Packet Drop",
+        "subcategory-GUID": "0CCE9225-69AE-11D9-BED3-505054503030",
+        "type": "F"
+    },
+    {
+        "id":  5153,
+        "summary":  "A more restrictive Windows Filtering Platform filter has blocked a packet.",
+        "category": "Object Access",
+        "subcategory": "Filtering Platform Packet Drop",
+        "subcategory-GUID": "0CCE9225-69AE-11D9-BED3-505054503030",
+        "type": "S"
+    },
+    {
+        "id":  5154,
+        "summary":  "The Windows Filtering Platform has permitted an application or service to listen on a port for incoming connections.",
+        "category": "Object Access",
+        "subcategory": "Filtering Platform Connection",
+        "subcategory-GUID": "0CCE9226-69AE-11D9-BED3-505054503030",
+        "type": "S"
+    },
+    {
+        "id":  5155,
+        "summary":  "The Windows Filtering Platform has blocked an application or service from listening on a port for incoming connections.",
+        "category": "Object Access",
+        "subcategory": "Filtering Platform Connection",
+        "subcategory-GUID": "0CCE9226-69AE-11D9-BED3-505054503030",
+        "type": "F"
+    },
+    {
+        "id":  5156,
+        "summary":  "The Windows Filtering Platform has permitted a connection.",
+        "category": "Object Access",
+        "subcategory": "Filtering Platform Connection",
+        "subcategory-GUID": "0CCE9226-69AE-11D9-BED3-505054503030",
+        "type": "S"
+    },
+    {
+        "id":  5157,
+        "summary":  "The Windows Filtering Platform has blocked a connection.",
+        "category": "Object Access",
+        "subcategory": "Filtering Platform Connection",
+        "subcategory-GUID": "0CCE9226-69AE-11D9-BED3-505054503030",
+        "type": "F"
+    },
+    {
+        "id":  5158,
+        "summary":  "The Windows Filtering Platform has permitted a bind to a local port.",
+        "category": "Object Access",
+        "subcategory": "Filtering Platform Connection",
+        "subcategory-GUID": "0CCE9226-69AE-11D9-BED3-505054503030",
+        "type": "S"
+    },
+    {
+        "id":  5159,
+        "summary":  "The Windows Filtering Platform has blocked a bind to a local port.",
+        "category": "Object Access",
+        "subcategory": "Filtering Platform Connection",
+        "subcategory-GUID": "0CCE9226-69AE-11D9-BED3-505054503030",
+        "type": "F"
+    },
+    {
+        "id":  5160,
+        "summary":  "The Windows Filtering Platform Audit Mode has allowed a connection or packet that would have been blocked."
+    },
+    {
+        "id":  5168,
+        "summary":  "Spn check for SMB/SMB2 fails.",
+        "category": "Object Access",
+        "subcategory": "File Share",
+        "subcategory-GUID": "0CCE9224-69AE-11D9-BED3-505054503030",
+        "type": "F"
+    },
+    {
+        "id":  5169,
+        "summary":  "A directory service object was modified."
+    },
+    {
+        "id":  5170,
+        "summary":  "A directory service object was modified during a background cleanup task."
+    },
+    {
+        "id":  5376,
+        "summary":  "Credential Manager credentials were backed up.",
+        "category": "Account Management",
+        "subcategory": "User Account Management",
+        "subcategory-GUID": "0CCE9235-69AE-11D9-BED3-505054503030",
+        "type": "S"
+    },
+    {
+        "id":  5377,
+        "summary":  "Credential Manager credentials were restored from a backup.",
+        "category": "Account Management",
+        "subcategory": "User Account Management",
+        "subcategory-GUID": "0CCE9235-69AE-11D9-BED3-505054503030",
+        "type": "S"
+    },
+    {
+        "id":  5378,
+        "summary":  "The requested credentials delegation was disallowed by policy.",
+        "category": "Logon/Logoff",
+        "subcategory": "Other Logon/Logoff Events",
+        "subcategory-GUID": "0CCE921C-69AE-11D9-BED3-505054503030",
+        "type": "F"
+    },
+    {
+        "id":  5379,
+        "summary":  "Credential Manager credentials were read."
+    },
+    {
+        "id":  5380,
+        "summary":  "Vault Find Credential."
+    },
+    {
+        "id":  5381,
+        "summary":  "Vault credentials were read."
+    },
+    {
+        "id":  5382,
+        "summary":  "Vault credentials were read."
+    },
+    {
+        "id":  5440,
+        "summary":  "The following callout was present when the Windows Filtering Platform Base Filtering Engine started.",
+        "category": "Policy Change",
+        "subcategory": "Filtering Platform Policy Change",
+        "subcategory-GUID": "0CCE9233-69AE-11D9-BED3-505054503030",
+        "type": "S"
+    },
+    {
+        "id":  5441,
+        "summary":  "The following filter was present when the Windows Filtering Platform Base Filtering Engine started.",
+        "category": "Policy Change",
+        "subcategory": "Filtering Platform Policy Change",
+        "subcategory-GUID": "0CCE9233-69AE-11D9-BED3-505054503030",
+        "type": "S"
+    },
+    {
+        "id":  5442,
+        "summary":  "The following provider was present when the Windows Filtering Platform Base Filtering Engine started.",
+        "category": "Policy Change",
+        "subcategory": "Filtering Platform Policy Change",
+        "subcategory-GUID": "0CCE9233-69AE-11D9-BED3-505054503030",
+        "type": "S"
+    },
+    {
+        "id":  5443,
+        "summary":  "The following provider context was present when the Windows Filtering Platform Base Filtering Engine started.",
+        "category": "Policy Change",
+        "subcategory": "Filtering Platform Policy Change",
+        "subcategory-GUID": "0CCE9233-69AE-11D9-BED3-505054503030",
+        "type": "S"
+    },
+    {
+        "id":  5444,
+        "summary":  "The following sub-layer was present when the Windows Filtering Platform Base Filtering Engine started.",
+        "category": "Policy Change",
+        "subcategory": "Filtering Platform Policy Change",
+        "subcategory-GUID": "0CCE9233-69AE-11D9-BED3-505054503030",
+        "type": "S"
+    },
+    {
+        "id":  5446,
+        "summary":  "A Windows Filtering Platform callout has been changed.",
+        "category": "Policy Change",
+        "subcategory": "Filtering Platform Policy Change",
+        "subcategory-GUID": "0CCE9233-69AE-11D9-BED3-505054503030",
+        "type": "S"
+    },
+    {
+        "id":  5447,
+        "summary":  "A Windows Filtering Platform filter has been changed.",
+        "category": "Policy Change",
+        "subcategory": "Other Policy Change Events",
+        "subcategory-GUID": "0CCE9234-69AE-11D9-BED3-505054503030",
+        "type": "S"
+    },
+    {
+        "id":  5448,
+        "summary":  "A Windows Filtering Platform provider has been changed.",
+        "category": "Policy Change",
+        "subcategory": "Filtering Platform Policy Change",
+        "subcategory-GUID": "0CCE9233-69AE-11D9-BED3-505054503030",
+        "type": "S"
+    },
+    {
+        "id":  5449,
+        "summary":  "A Windows Filtering Platform provider context has been changed.",
+        "category": "Policy Change",
+        "subcategory": "Filtering Platform Policy Change",
+        "subcategory-GUID": "0CCE9233-69AE-11D9-BED3-505054503030",
+        "type": "S"
+    },
+    {
+        "id":  5450,
+        "summary":  "A Windows Filtering Platform sub-layer has been changed.",
+        "category": "Policy Change",
+        "subcategory": "Filtering Platform Policy Change",
+        "subcategory-GUID": "0CCE9233-69AE-11D9-BED3-505054503030",
+        "type": "S"
+    },
+    {
+        "id":  5451,
+        "summary":  "An IPsec quick mode security association was established.",
+        "category": "Logon/Logoff",
+        "subcategory": "IPsec Quick Mode",
+        "subcategory-GUID": "0CCE9219-69AE-11D9-BED3-505054503030",
+        "type": "S"
+    },
+    {
+        "id":  5452,
+        "summary":  "An IPsec quick mode security association ended.",
+        "category": "Logon/Logoff",
+        "subcategory": "IPsec Quick Mode",
+        "subcategory-GUID": "0CCE9219-69AE-11D9-BED3-505054503030",
+        "type": "S"
+    },
+    {
+        "id":  5453,
+        "summary":  "An IPsec negotiation with a remote computer failed because the IKE and AuthIP IPsec Keying Modules (IKEEXT) service is not started.",
+        "category": "Logon/Logoff",
+        "subcategory": "IPsec Main Mode",
+        "subcategory-GUID": "0CCE9218-69AE-11D9-BED3-505054503030",
+        "type": "S"
+    },
+    {
+        "id":  5456,
+        "summary":  "IPsec Policy Agent applied Active Directory storage IPsec policy on the computer.",
+        "category": "Policy Change",
+        "subcategory": "Filtering Platform Policy Change",
+        "subcategory-GUID": "0CCE9233-69AE-11D9-BED3-505054503030",
+        "type": "S"
+    },
+    {
+        "id":  5457,
+        "summary":  "IPsec Policy Agent failed to apply Active Directory storage IPsec policy on the computer.",
+        "category": "Policy Change",
+        "subcategory": "Filtering Platform Policy Change",
+        "subcategory-GUID": "0CCE9233-69AE-11D9-BED3-505054503030",
+        "type": "F"
+    },
+    {
+        "id":  5458,
+        "summary":  "IPsec Policy Agent applied locally cached copy of Active Directory storage IPsec policy on the computer.",
+        "category": "Policy Change",
+        "subcategory": "Filtering Platform Policy Change",
+        "subcategory-GUID": "0CCE9233-69AE-11D9-BED3-505054503030",
+        "type": "S"
+    },
+    {
+        "id":  5459,
+        "summary":  "IPsec Policy Agent failed to apply locally cached copy of Active Directory storage IPsec policy on the computer.",
+        "category": "Policy Change",
+        "subcategory": "Filtering Platform Policy Change",
+        "subcategory-GUID": "0CCE9233-69AE-11D9-BED3-505054503030",
+        "type": "F"
+    },
+    {
+        "id":  5460,
+        "summary":  "IPsec Policy Agent applied local registry storage IPsec policy on the computer.",
+        "category": "Policy Change",
+        "subcategory": "Filtering Platform Policy Change",
+        "subcategory-GUID": "0CCE9233-69AE-11D9-BED3-505054503030",
+        "type": "S"
+    },
+    {
+        "id":  5461,
+        "summary":  "IPsec Policy Agent failed to apply local registry storage IPsec policy on the computer.",
+        "category": "Policy Change",
+        "subcategory": "Filtering Platform Policy Change",
+        "subcategory-GUID": "0CCE9233-69AE-11D9-BED3-505054503030",
+        "type": "F"
+    },
+    {
+        "id":  5462,
+        "summary":  "IPsec Policy Agent failed to apply some rules of the active IPsec policy on the computer. Use the IP Security Monitor snap-in to diagnose the problem.",
+        "category": "Policy Change",
+        "subcategory": "Filtering Platform Policy Change",
+        "subcategory-GUID": "0CCE9233-69AE-11D9-BED3-505054503030",
+        "type": "F"
+    },
+    {
+        "id":  5463,
+        "summary":  "IPsec Policy Agent polled for changes to the active IPsec policy and detected no changes.",
+        "category": "Policy Change",
+        "subcategory": "Filtering Platform Policy Change",
+        "subcategory-GUID": "0CCE9233-69AE-11D9-BED3-505054503030",
+        "type": "S"
+    },
+    {
+        "id":  5464,
+        "summary":  "IPsec Policy Agent polled for changes to the active IPsec policy, detected changes, and applied them.",
+        "category": "Policy Change",
+        "subcategory": "Filtering Platform Policy Change",
+        "subcategory-GUID": "0CCE9233-69AE-11D9-BED3-505054503030",
+        "type": "S"
+    },
+    {
+        "id":  5465,
+        "summary":  "IPsec Policy Agent received a control for forced reloading of IPsec policy and processed the control successfully.",
+        "category": "Policy Change",
+        "subcategory": "Filtering Platform Policy Change",
+        "subcategory-GUID": "0CCE9233-69AE-11D9-BED3-505054503030",
+        "type": "S"
+    },
+    {
+        "id":  5466,
+        "summary":  "IPsec Policy Agent polled for changes to the Active Directory IPsec policy, determined that Active Directory cannot be reached, and will use the cached copy of the Active Directory IPsec policy instead. Any changes made to the Active Directory IPsec policy since the last poll could not be applied.",
+        "category": "Policy Change",
+        "subcategory": "Filtering Platform Policy Change",
+        "subcategory-GUID": "0CCE9233-69AE-11D9-BED3-505054503030",
+        "type": "F"
+    },
+    {
+        "id":  5467,
+        "summary":  "IPsec Policy Agent polled for changes to the Active Directory IPsec policy, determined that Active Directory can be reached, and found no changes to the policy. The cached copy of the Active Directory IPsec policy is no longer being used.",
+        "category": "Policy Change",
+        "subcategory": "Filtering Platform Policy Change",
+        "subcategory-GUID": "0CCE9233-69AE-11D9-BED3-505054503030",
+        "type": "F"
+    },
+    {
+        "id":  5468,
+        "summary":  "IPsec Policy Agent polled for changes to the Active Directory IPsec policy, determined that Active Directory can be reached, found changes to the policy, and applied those changes. The cached copy of the Active Directory IPsec policy is no longer being used.",
+        "category": "Policy Change",
+        "subcategory": "Filtering Platform Policy Change",
+        "subcategory-GUID": "0CCE9233-69AE-11D9-BED3-505054503030",
+        "type": "S"
+    },
+    {
+        "id":  5471,
+        "summary":  "IPsec Policy Agent loaded local storage IPsec policy on the computer.",
+        "category": "Policy Change",
+        "subcategory": "Filtering Platform Policy Change",
+        "subcategory-GUID": "0CCE9233-69AE-11D9-BED3-505054503030",
+        "type": "S"
+    },
+    {
+        "id":  5472,
+        "summary":  "IPsec Policy Agent failed to load local storage IPsec policy on the computer.",
+        "category": "Policy Change",
+        "subcategory": "Filtering Platform Policy Change",
+        "subcategory-GUID": "0CCE9233-69AE-11D9-BED3-505054503030",
+        "type": "F"
+    },
+    {
+        "id":  5473,
+        "summary":  "IPsec Policy Agent loaded directory storage IPsec policy on the computer.",
+        "category": "Policy Change",
+        "subcategory": "Filtering Platform Policy Change",
+        "subcategory-GUID": "0CCE9233-69AE-11D9-BED3-505054503030",
+        "type": "S"
+    },
+    {
+        "id":  5474,
+        "summary":  "IPsec Policy Agent failed to load directory storage IPsec policy on the computer.",
+        "category": "Policy Change",
+        "subcategory": "Filtering Platform Policy Change",
+        "subcategory-GUID": "0CCE9233-69AE-11D9-BED3-505054503030",
+        "type": "F"
+    },
+    {
+        "id":  5477,
+        "summary":  "IPsec Policy Agent failed to add quick mode filter.",
+        "category": "Policy Change",
+        "subcategory": "Filtering Platform Policy Change",
+        "subcategory-GUID": "0CCE9233-69AE-11D9-BED3-505054503030",
+        "type": "F"
+    },
+    {
+        "id":  5478,
+        "summary":  "The IPsec Policy Agent service was started.",
+        "category": "System",
+        "subcategory": "IPsec Driver",
+        "subcategory-GUID": "0CCE9213-69AE-11D9-BED3-505054503030",
+        "type": "S"
+    },
+    {
+        "id":  5479,
+        "summary":  "The IPsec Policy Agent service was stopped. Stopping this service can put the computer at greater risk of network attack or expose the computer to potential security risks.",
+        "category": "System",
+        "subcategory": "IPsec Driver",
+        "subcategory-GUID": "0CCE9213-69AE-11D9-BED3-505054503030",
+        "type": "S"
+    },
+    {
+        "id":  5480,
+        "summary":  "IPsec Policy Agent failed to get the complete list of network interfaces on the computer. This poses a potential security risk because some of the network interfaces may not get the protection provided by the applied IPsec filters. Use the IP Security Monitor snap-in to diagnose the problem.",
+        "category": "System",
+        "subcategory": "IPsec Driver",
+        "subcategory-GUID": "0CCE9213-69AE-11D9-BED3-505054503030",
+        "type": "F"
+    },
+    {
+        "id":  5483,
+        "summary":  "The IPsec Policy Agent service failed to initialize its RPC server. The service could not be started.",
+        "category": "System",
+        "subcategory": "IPsec Driver",
+        "subcategory-GUID": "0CCE9213-69AE-11D9-BED3-505054503030",
+        "type": "F"
+    },
+    {
+        "id":  5484,
+        "summary":  "The IPsec Policy Agent service experienced a critical failure and has shut down. The shutdown of this service can put the computer at greater risk of network attack or expose the computer to potential security risks.",
+        "category": "System",
+        "subcategory": "IPsec Driver",
+        "subcategory-GUID": "0CCE9213-69AE-11D9-BED3-505054503030",
+        "type": "F"
+    },
+    {
+        "id":  5485,
+        "summary":  "IPsec Policy Agent failed to process some IPsec filters on a plug-and-play event for network interfaces. This poses a potential security risk because some of the network interfaces may not get the protection provided by the applied IPsec filters. Use the IP Security Monitor snap-in to diagnose the problem.",
+        "category": "System",
+        "subcategory": "IPsec Driver",
+        "subcategory-GUID": "0CCE9213-69AE-11D9-BED3-505054503030",
+        "type": "F"
+    },
+    {
+        "id":  5632,
+        "summary":  "A request was made to authenticate to a wireless network.",
+        "category": "Logon/Logoff",
+        "subcategory": "Other Logon/Logoff Events",
+        "subcategory-GUID": "0CCE921C-69AE-11D9-BED3-505054503030",
+        "type": "S"
+    },
+    {
+        "id":  5633,
+        "summary":  "A request was made to authenticate to a wired network.",
+        "category": "Logon/Logoff",
+        "subcategory": "Other Logon/Logoff Events",
+        "subcategory-GUID": "0CCE921C-69AE-11D9-BED3-505054503030",
+        "type": "S"
+    },
+    {
+        "id":  5712,
+        "summary":  "A Remote Procedure Call (RPC) was attempted.",
+        "category": "Detailed Tracking",
+        "subcategory": "RPC Events",
+        "subcategory-GUID": "0CCE922E-69AE-11D9-BED3-505054503030",
+        "type": "S"
+    },
+    {
+        "id":  5888,
+        "summary":  "An object in the COM+ Catalog was modified.",
+        "category": "Object Access",
+        "subcategory": "Other Object Access Events",
+        "subcategory-GUID": "0CCE9227-69AE-11D9-BED3-505054503030",
+        "type": "S"
+    },
+    {
+        "id":  5889,
+        "summary":  "An object was deleted from the COM+ Catalog.",
+        "category": "Object Access",
+        "subcategory": "Other Object Access Events",
+        "subcategory-GUID": "0CCE9227-69AE-11D9-BED3-505054503030",
+        "type": "S"
+    },
+    {
+        "id":  5890,
+        "summary":  "An object was added to the COM+ Catalog.",
+        "category": "Object Access",
+        "subcategory": "Other Object Access Events",
+        "subcategory-GUID": "0CCE9227-69AE-11D9-BED3-505054503030",
+        "type": "S"
+    },
+    {
+        "id":  6144,
+        "summary":  "Security policy in the group policy objects has been applied successfully. ",
+        "category": "Policy Change",
+        "subcategory": "Other Policy Change Events",
+        "subcategory-GUID": "0CCE9234-69AE-11D9-BED3-505054503030",
+        "type": "S"
+    },
+    {
+        "id":  6145,
+        "summary":  "One or more errors occured while processing security policy in the group policy objects.",
+        "category": "Policy Change",
+        "subcategory": "Other Policy Change Events",
+        "subcategory-GUID": "0CCE9234-69AE-11D9-BED3-505054503030",
+        "type": "F"
+    },
+    {
+        "id":  6272,
+        "summary":  "Network Policy Server granted access to a user.",
+        "category": "Logon/Logoff",
+        "subcategory": "Network Policy Server",
+        "subcategory-GUID": "0CCE9243-69AE-11D9-BED3-505054503030",
+        "type": "-"
+    },
+    {
+        "id":  6273,
+        "summary":  "Network Policy Server denied access to a user.",
+        "category": "Logon/Logoff",
+        "subcategory": "Network Policy Server",
+        "subcategory-GUID": "0CCE9243-69AE-11D9-BED3-505054503030",
+        "type": "-"
+    },
+    {
+        "id":  6274,
+        "summary":  "Network Policy Server discarded the request for a user.",
+        "category": "Logon/Logoff",
+        "subcategory": "Network Policy Server",
+        "subcategory-GUID": "0CCE9243-69AE-11D9-BED3-505054503030",
+        "type": "-"
+    },
+    {
+        "id":  6275,
+        "summary":  "Network Policy Server discarded the accounting request for a user.",
+        "category": "Logon/Logoff",
+        "subcategory": "Network Policy Server",
+        "subcategory-GUID": "0CCE9243-69AE-11D9-BED3-505054503030",
+        "type": "-"
+    },
+    {
+        "id":  6276,
+        "summary":  "Network Policy Server quarantined a user.",
+        "category": "Logon/Logoff",
+        "subcategory": "Network Policy Server",
+        "subcategory-GUID": "0CCE9243-69AE-11D9-BED3-505054503030",
+        "type": "-"
+    },
+    {
+        "id":  6277,
+        "summary":  "Network Policy Server granted access to a user but put it on probation because the host did not meet the defined health policy.",
+        "category": "Logon/Logoff",
+        "subcategory": "Network Policy Server",
+        "subcategory-GUID": "0CCE9243-69AE-11D9-BED3-505054503030",
+        "type": "-"
+    },
+    {
+        "id":  6278,
+        "summary":  "Network Policy Server granted full access to a user because the host met the defined health policy.",
+        "category": "Logon/Logoff",
+        "subcategory": "Network Policy Server",
+        "subcategory-GUID": "0CCE9243-69AE-11D9-BED3-505054503030",
+        "type": "-"
+    },
+    {
+        "id":  6279,
+        "summary":  "Network Policy Server locked the user account due to repeated failed authentication attempts.",
+        "category": "Logon/Logoff",
+        "subcategory": "Network Policy Server",
+        "subcategory-GUID": "0CCE9243-69AE-11D9-BED3-505054503030",
+        "type": "-"
+    },
+    {
+        "id":  6280,
+        "summary":  "Network Policy Server unlocked the user account.",
+        "category": "Logon/Logoff",
+        "subcategory": "Network Policy Server",
+        "subcategory-GUID": "0CCE9243-69AE-11D9-BED3-505054503030",
+        "type": "-"
+    },
+    {
+        "id":  6281,
+        "summary":  "Code Integrity determined that the page hashes of an image file are not valid. The file could be improperly signed without page hashes or corrupt due to unauthorized modification. The invalid hashes could indicate a potential disk device error.",
+        "category": "System",
+        "subcategory": "System Integrity",
+        "subcategory-GUID": "0CCE9212-69AE-11D9-BED3-505054503030",
+        "type": "F"
+    },
+    {
+        "id":  6400,
+        "summary":  "BranchCache: Received an incorrectly formatted response while discovering availability of content. ",
+        "category": "System",
+        "subcategory": "Other System Events",
+        "subcategory-GUID": "0CCE9214-69AE-11D9-BED3-505054503030",
+        "type": "-"
+    },
+    {
+        "id":  6401,
+        "summary":  "BranchCache: Received invalid data from a peer. Data discarded. ",
+        "category": "System",
+        "subcategory": "Other System Events",
+        "subcategory-GUID": "0CCE9214-69AE-11D9-BED3-505054503030",
+        "type": "-"
+    },
+    {
+        "id":  6402,
+        "summary":  "BranchCache: The message to the hosted cache offering it data is incorrectly formatted. ",
+        "category": "System",
+        "subcategory": "Other System Events",
+        "subcategory-GUID": "0CCE9214-69AE-11D9-BED3-505054503030",
+        "type": "-"
+    },
+    {
+        "id":  6403,
+        "summary":  "BranchCache: The hosted cache sent an incorrectly formatted response to the client\u0027s message to offer it data. ",
+        "category": "System",
+        "subcategory": "Other System Events",
+        "subcategory-GUID": "0CCE9214-69AE-11D9-BED3-505054503030",
+        "type": "-"
+    },
+    {
+        "id":  6404,
+        "summary":  "BranchCache: Hosted cache could not be authenticated using the provisioned SSL certificate. ",
+        "category": "System",
+        "subcategory": "Other System Events",
+        "subcategory-GUID": "0CCE9214-69AE-11D9-BED3-505054503030",
+        "type": "-"
+    },
+    {
+        "id":  6405,
+        "summary":  "BranchCache: %2 instance(s) of event id %1 occurred.",
+        "category": "System",
+        "subcategory": "Other System Events",
+        "subcategory-GUID": "0CCE9214-69AE-11D9-BED3-505054503030",
+        "type": "-"
+    },
+    {
+        "id":  6406,
+        "summary":  "%1 registered to Windows Firewall to control filtering for the following: ",
+        "category": "System",
+        "subcategory": "Other System Events",
+        "subcategory-GUID": "0CCE9214-69AE-11D9-BED3-505054503030",
+        "type": "-"
+    },
+    {
+        "id":  6407,
+        "summary":  "%1",
+        "category": "System",
+        "subcategory": "Other System Events",
+        "subcategory-GUID": "0CCE9214-69AE-11D9-BED3-505054503030",
+        "type": "-"
+    },
+    {
+        "id":  6408,
+        "summary":  "Registered product %1 failed and Windows Firewall is now controlling the filtering for %2.",
+        "category": "System",
+        "subcategory": "Other System Events",
+        "subcategory-GUID": "0CCE9214-69AE-11D9-BED3-505054503030",
+        "type": "-"
+    },
+    {
+        "id":  6409,
+        "summary":  "BranchCache: A service connection point object could not be parsed. ",
+        "category": "System",
+        "subcategory": "Other System Events",
+        "subcategory-GUID": "0CCE9214-69AE-11D9-BED3-505054503030",
+        "type": "-"
+    },
+    {
+        "id":  6410,
+        "summary":  "Code integrity determined that a file does not meet the security requirements to load into a process. This could be due to the use of shared sections or other issues.",
+        "category": "System",
+        "subcategory": "System Integrity",
+        "subcategory-GUID": "0CCE9212-69AE-11D9-BED3-505054503030",
+        "type": "F"
+    },
+    {
+        "id":  6416,
+        "summary":  "A new external device was recognized by the system.",
+        "category": "Detailed Tracking",
+        "subcategory": "Plug and Play Events",
+        "subcategory-GUID": "0CCE9248-69AE-11D9-BED3-505054503030",
+        "type": "S"
+    },
+    {
+        "id":  6417,
+        "summary":  "The FIPS mode crypto selftests succeeded."
+    },
+    {
+        "id":  6418,
+        "summary":  "The FIPS mode crypto selftests failed."
+    },
+    {
+        "id":  6419,
+        "summary":  "A request was made to disable a device.",
+        "category": "Detailed Tracking",
+        "subcategory": "Plug and Play Events",
+        "subcategory-GUID": "0CCE9248-69AE-11D9-BED3-505054503030",
+        "type": "S"
+    },
+    {
+        "id":  6420,
+        "summary":  "A device was disabled.",
+        "category": "Detailed Tracking",
+        "subcategory": "Plug and Play Events",
+        "subcategory-GUID": "0CCE9248-69AE-11D9-BED3-505054503030",
+        "type": "S"
+    },
+    {
+        "id":  6421,
+        "summary":  "A request was made to enable a device.",
+        "category": "Detailed Tracking",
+        "subcategory": "Plug and Play Events",
+        "subcategory-GUID": "0CCE9248-69AE-11D9-BED3-505054503030",
+        "type": "S"
+    },
+    {
+        "id":  6422,
+        "summary":  "A device was enabled.",
+        "category": "Detailed Tracking",
+        "subcategory": "Plug and Play Events",
+        "subcategory-GUID": "0CCE9248-69AE-11D9-BED3-505054503030",
+        "type": "S"
+    },
+    {
+        "id":  6423,
+        "summary":  "The installation of this device is forbidden by system policy.",
+        "category": "Detailed Tracking",
+        "subcategory": "Plug and Play Events",
+        "subcategory-GUID": "0CCE9248-69AE-11D9-BED3-505054503030",
+        "type": "S"
+    },
+    {
+        "id":  6424,
+        "summary":  "The installation of this device was allowed, after having previously been forbidden by policy.",
+        "category": "Detailed Tracking",
+        "subcategory": "Plug and Play Events",
+        "subcategory-GUID": "0CCE9248-69AE-11D9-BED3-505054503030",
+        "type": "S"
+    },
+    {
+        "id":  6425,
+        "summary":  "A network client used a legacy RPC method to modify authentication information on a trusted domain object. The authentication information was encrypted with a legacy encryption algorithm. Consider upgrading the client operating system or application to use the latest and more secure version of this method."
+    },
+    {
+        "id":  6426,
+        "summary":  "The volatile system access rights assigned to an account were modified."
+    },
+    {
+        "id":  6427,
+        "summary":  "System access right details for a successful logon."
+    },
+    {
+        "id":  6428,
+        "summary":  "System access right details for a failed logon that was explicitly denied."
+    },
+    {
+        "id":  6429,
+        "summary":  "System access right details for a failed logon that was implicitly denied."
+    },
+    {
+        "id":  6430,
+        "summary":  "A Windows Firewall policy was imported."
+    },
+    {
+        "id":  6431,
+        "summary":  "An Agent User was created or destroyed."
+    },
+    {
+        "id":  8191,
+        "summary":  "Highest System-Defined Audit Message Value."
+    }
+]

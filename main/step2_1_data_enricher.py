@@ -14,7 +14,6 @@ from mitreattack.stix20 import MitreAttackData
 def get_json_with_retry(url, params=None, retries=10, delay=2):
     for attempt in range(1, retries + 1):
         try:
-            print(f"Attempt no {attempt}")
             response = requests.get(url, params=params, timeout=15)
             response.raise_for_status()
             return response.json()
@@ -39,10 +38,10 @@ def pick_cvss(metrics):
     return {}
 
 def create_vulnerability_context(cves):
+    context = ""
     if not cves:
         return "", cves
 
-    context = "Known vulnerabilities:\n"
     for c in cves:
         try:
             data = get_json_with_retry(NVD_URL, params={"cveId": c})
@@ -86,18 +85,6 @@ def create_vulnerability_context(cves):
 
 
 
-
-
-
-
-
-
-
-
-
-
-
-
 # ================================================================================
 # ==========================ATTACK PATTERN CONTEXT================================
 # ================================================================================
@@ -112,37 +99,54 @@ def sysmon_id_detector(refs, sysmon_event_id):
 
 # ================================================================================
 
-def create_attack_pattern_context(attack_pattern_ids, sysmon_event_id, platform = "Windows"):
-    res = []
-    attack_pattern_names_to_consider = []
+def create_attack_pattern_context(attack_pattern_ids, sysmon_event_id, platform="Windows"):
+    res = {}
     no_analytic_count = 0
+
+    total_flag = sysmon_event_id == 0  # 0 = sem filtragem por EventID
+
     for attack_pattern_id in attack_pattern_ids:
-        analytics, detection_strategies, attack_pattern = get_attack_pattern_mitre(attack_pattern_id, sysmon_event_id)
+        analytics, detection_strategies, attack_pattern = get_attack_pattern_mitre(
+            attack_pattern_id, sysmon_event_id
+        )
+
         if len(analytics) == 0:
             no_analytic_count += 1
-            print(f"{attack_pattern.get("id")} ({attack_pattern_id}) does not have analytics or it does not have any data components that correspond to {sysmon_event_id} ({no_analytic_count}/{len(attack_pattern_ids)})")
-        else:
-            attack_pattern_names_to_consider.append(attack_pattern.get("id"))
-            attack_pattern_context = f"""
+            if total_flag:
+                motivo = "does not have analytics"
+            else:
+                motivo = f"does not have analytics or data components that correspond to {sysmon_event_id}"
+            print(f"{attack_pattern.get('id')} ({attack_pattern_id}) {motivo} ({no_analytic_count}/{len(attack_pattern_ids)})")
+            continue
+
+        attack_pattern_context = f"""
     The attack pattern {attack_pattern.get("id")}-{attack_pattern.get("name")} is described as:
     \"{attack_pattern.get("description")}\"
             \n
             """
-            
-            detection_strategies_context = ""
-            for _, ditem in detection_strategies.items():
-                detection_strategies_context += f"The attack pattern {attack_pattern.get("id")} is detected using {ditem.get("external_id")} ({ditem.get("name")}) which has the following {platform} analytics associated:\n"
-            attack_pattern_context += detection_strategies_context
 
-            analytics_context = ""
-            for _, aitem in analytics.items():
-                analytics_context += f"     - {aitem.get("external_id")} descibed as: \"{aitem.get("description")}\" with mutable elements:\n"
-                for me in aitem.get("x_mitre_mutable_elements"):
-                    analytics_context += f"         . {me.get("field")}: {me.get("description")}\n"
-            attack_pattern_context += analytics_context
-            res.append(attack_pattern_context)
+        detection_strategies_context = ""
+        for _, ditem in detection_strategies.items():
+            detection_strategies_context += (
+                f"The attack pattern {attack_pattern.get('id')} is detected using "
+                f"{ditem.get('external_id')} ({ditem.get('name')}) which has the following "
+                f"{platform} analytics associated:\n"
+            )
+        attack_pattern_context += detection_strategies_context
 
-    return attack_pattern_names_to_consider, res
+        analytics_context = ""
+        for _, aitem in analytics.items():
+            analytics_context += (
+                f"     - {aitem.get('external_id')} described as: "
+                f"\"{aitem.get('description')}\" with mutable elements:\n"
+            )
+            for me in aitem.get("x_mitre_mutable_elements"):
+                analytics_context += f"         . {me.get('field')}: {me.get('description')}\n"
+        attack_pattern_context += analytics_context
+
+        res[attack_pattern.get("id")] = attack_pattern_context
+
+    return res
 
 # ========================================================================================================================================================================================================================================================================
 
@@ -215,15 +219,21 @@ def get_attack_pattern_mitre(attack_pattern_uuid, sysmon_event_id, platform = "W
         # Find data Analytics of the detection strategy
         data_components = mitre_data.get_analytics_by_detection_strategy(pds_id)
         for dc in data_components:
-            if dc.get("x_mitre_platforms")[0] == platform and sysmon_id_detector(dc.get("x_mitre_log_source_references"), sysmon_event_id):
-                entry = {
-                    "external_id": dc.get("external_references")[0].get("external_id"),
-                    "description": dc.get("description"),
-                    "x_mitre_mutable_elements": dc.get("x_mitre_mutable_elements")
-                }
-                parsed_analytics[dc.get("id")] = entry
+            if dc.get("x_mitre_platforms")[0] != platform:
+                continue
 
-    #print(technique_relationships)
+            # sysmon_event_id == 0 -> no filtering (for security logs)
+            if sysmon_event_id != 0 and not sysmon_id_detector(
+                dc.get("x_mitre_log_source_references"), sysmon_event_id
+            ):
+                continue
+
+            entry = {
+                "external_id": dc.get("external_references")[0].get("external_id"),
+                "description": dc.get("description"),
+                "x_mitre_mutable_elements": dc.get("x_mitre_mutable_elements")
+            }
+            parsed_analytics[dc.get("id")] = entry
 
     return parsed_analytics, parsed_detection_strategies, parsed_attack_pattern
 

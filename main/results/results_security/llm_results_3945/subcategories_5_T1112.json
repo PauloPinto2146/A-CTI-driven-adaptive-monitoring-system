@@ -1,0 +1,58 @@
+{
+    "fileRules":
+    [],
+    "registryRules":
+    [
+        {
+            "path": "HKLM:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Winlogon\\Notify",
+            "rights":
+            [
+                "SetValue",
+                "CreateSubKey",
+                "Delete",
+                "WriteKey",
+                "ChangePermissions"
+            ],
+            "inheritanceFlags":
+            [],
+            "propagationFlags":
+            [],
+            "justification": "The Winlogon\\Notify key is a known target for persistence and defense‑evasion modifications (e.g., T1112). Auditing SetValue/CreateSubKey/Delete/WriteKey will generate Registry modification events (4657, 4663) when the malware attempts to alter this key.",
+            "derivation": "Derived from ATT&CK technique T1112 description (example Notify key) and detection analytics AN0781."
+        },
+        {
+            "path": "HKLM:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Winlogon\\Userinit",
+            "rights":
+            [
+                "SetValue",
+                "CreateSubKey",
+                "Delete",
+                "WriteKey",
+                "ChangePermissions"
+            ],
+            "inheritanceFlags":
+            [],
+            "propagationFlags":
+            [],
+            "justification": "The Winlogon\\Userinit value is frequently modified by malware to achieve auto‑execution; changes to this key will trigger the required registry audit events for T1112 detection.",
+            "derivation": "Derived from ATT&CK technique T1112 description (example Userinit key) and detection analytics AN0781."
+        },
+        {
+            "path": "HKLM:\\SYSTEM\\CurrentControlSet\\Control\\Session Manager",
+            "rights":
+            [
+                "SetValue",
+                "CreateSubKey",
+                "Delete",
+                "WriteKey",
+                "ChangePermissions"
+            ],
+            "inheritanceFlags":
+            [],
+            "propagationFlags":
+            [],
+            "justification": "The SafeDllSearchMode value resides under Session Manager; modifying it is a classic defense‑evasion action. Auditing this key for SetValue/CreateSubKey/Delete/WriteKey captures the registry modifications required for T1112.",
+            "derivation": "Derived from ATT&CK technique T1112 description (example SafeDllSearchMode) and detection analytics AN0781."
+        }
+    ]
+}

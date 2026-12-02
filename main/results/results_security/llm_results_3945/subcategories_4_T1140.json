@@ -1,0 +1,28 @@
+{
+    "fileRules":
+    [
+        {
+            "path": "C:\\Windows\\Temp",
+            "rights":
+            [
+                "CreateFiles",
+                "WriteData",
+                "ReadData",
+                "ExecuteFile",
+                "ReadAttributes",
+                "WriteAttributes"
+            ],
+            "inheritanceFlags":
+            [
+                "ContainerInherit",
+                "ObjectInherit"
+            ],
+            "propagationFlags":
+            [],
+            "justification": "The malicious loader decrypts encrypted payloads (the Gh0st RAT DLL and ad‑ware) from its own resources and writes the decrypted files to the temporary directory before executing the DLL via rundll32.exe. Auditing file creation, write and read access in C:\\Windows\\Temp captures the deobfuscation/decoding activity defined by technique T1140.",
+            "derivation": "Derived from the threat report describing encrypted payloads dropped from the loader’s resource section and the deobfuscation behavior of T1140."
+        }
+    ],
+    "registryRules":
+    []
+}

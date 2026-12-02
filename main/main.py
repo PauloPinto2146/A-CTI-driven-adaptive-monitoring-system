@@ -44,7 +44,7 @@ def main(seconds, monitoring_option, misp_event_id, malware_exe, res_path, res_t
 			with open(file_path, "r", encoding="utf-8") as f:
 				misp_event_data = json.load(f)
 			
-			ioc_extraction_file = f"execution_results_{misp_event_id}_dissertation/ioc_extraction_{misp_event_id}.json"
+			ioc_extraction_file = f"execution_results_{misp_event_id}/ioc_extraction_{misp_event_id}.json"
 			if not os.path.exists(ioc_extraction_file):
 				print("Did not find IoC extraction file, running IoC extraction builder...")
 
@@ -57,6 +57,7 @@ def main(seconds, monitoring_option, misp_event_id, malware_exe, res_path, res_t
 
 					ioc_extraction = get_misp_data(misp_event_data)
 
+					os.makedirs(os.path.dirname(ioc_extraction_file), exist_ok=True)
 					with open(ioc_extraction_file, "w") as f:
 						json.dump(ioc_extraction, f, indent = 4)
 					
@@ -73,7 +74,7 @@ def main(seconds, monitoring_option, misp_event_id, malware_exe, res_path, res_t
 			# ===============
 			# 2. CONTEXT BUILDER
 			# ===============
-			context_file = f"execution_results_{misp_event_id}_dissertation/context_built_{misp_event_id}.json"
+			context_file = f"execution_results_{misp_event_id}/context_built_{misp_event_id}.json"
 			if not os.path.exists(context_file):
 				try:
 					from step2_0_context_builder import build_context_dict
@@ -98,13 +99,15 @@ def main(seconds, monitoring_option, misp_event_id, malware_exe, res_path, res_t
 			# 3. MONITORING CONFIGURATION GENERATOR
 			# ======================================
 			
-			sysmon_snippets_file = f"execution_results_{misp_event_id}_dissertation/sysmon_snippets_{misp_event_id}.json"
+			sysmon_snippets_file = f"execution_results_{misp_event_id}/sysmon_snippets_{misp_event_id}.json"
 			if not os.path.exists(sysmon_snippets_file):
 				sysmon_snippets = []
 				try:
-					from step3_0_monitoring_configuration_generator import produce_sysmon_snippets
+					from step3_0_monitoring_configuration_generator import produce_sysmon_snippets, get_subcategories_security
 					init_llm_time = mark_time()
-					sysmon_snippets = produce_sysmon_snippets(context_dict, misp_event_id)
+					#sysmon_snippets = produce_sysmon_snippets(context_dict, misp_event_id)
+					print("Getting security subcategories...")
+					subcategories = get_subcategories_security(context_dict, misp_event_id)
 					final_llm_time = mark_time()
 					print_time_it_took(init_llm_time, final_llm_time, "LLM")
 				except Exception as e:
@@ -133,7 +136,7 @@ def main(seconds, monitoring_option, misp_event_id, malware_exe, res_path, res_t
 		case _:
 			print(f"Error: {monitoring_option} is not a valid monitoring option.")
 			return 0
-
+	return 0
 	# Tracing
 	if malware_exe.startswith("C:\\"):
 		from tracer.main import trace_main

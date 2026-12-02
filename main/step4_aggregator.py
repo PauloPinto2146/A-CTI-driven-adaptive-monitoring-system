@@ -2,6 +2,7 @@ import xml.etree.ElementTree as ET
 import copy
 import os
 import subprocess
+import json
 
 from pathlib import Path
 from dotenv import load_dotenv
@@ -159,3 +160,76 @@ def write_xml(xml_root, misp_event_id, tag):
 		f.write(ET.tostring(xml_root, encoding="unicode"))
 
 # ==============================================================================================================
+# ==============================================================================================================
+# ==============================================================================================================
+# ==============================================================================================================
+# ==============================================================================================================
+# ==============================================================================================================
+
+def aggregator_security(responses):
+	fs_commands = []
+	r_commands = []
+
+	fs_commands.append("auditpol /set /subcategory:\"File System\" /success:enable")
+	r_commands.append("auditpol /set /subcategory:\"Registry\" /success:enable")
+	for ap_id, r in responses.items():
+		fileRules = r.get("fileRules")
+		registryRules = r.get("registryRules")
+
+		for fr in fileRules:
+			# For each one, resolve possible variable paths
+			expanded_path = os.path.expandvars(fr.get("path"))
+			rights = f"\"{", ".join(fr.get("rights"))}\""
+			inheritanceFlags = f"\"{", ".join(fr.get("inheritanceFlags")) or "None"}\""
+			propagationFlags = f"\"{", ".join(fr.get("propagationFlags")) or "None"}\""
+
+			command = f"""$acl = Get-Acl -Path \"{expanded_path}\" -Audit
+$rule = New-Object System.Security.AccessControl.FileSystemAuditRule(
+	\"Everyone\", 
+	[System.Security.AccessControl.FileSystemRights]{rights},
+	[System.Security.AccessControl.InheritanceFlags]{inheritanceFlags},
+	[System.Security.AccessControl.PropagationFlags]{propagationFlags},
+	[System.Security.AccessControl.AuditFlags] \"Success\")
+$acl.AddAuditRule($rule)
+Set-Acl -Path {expanded_path} -AclObject $acl
+			"""
+			#print(command)
+
+			fs_commands.append(command)
+
+		for rr in registryRules:
+			# For each one, resolve possible variable paths
+			expanded_path = os.path.expandvars(fr.get("path"))
+			rights = f"\"{", ".join(fr.get("rights"))}\""
+			inheritanceFlags = f"\"{", ".join(fr.get("inheritanceFlags")) or "None"}\""
+			propagationFlags = f"\"{", ".join(fr.get("propagationFlags")) or "None"}\""
+
+			command = f"""$acl = Get-Acl -Path \"{expanded_path}\" -Audit
+$rule = New-Object System.Security.AccessControl.RegistryAuditRule(
+	\"Everyone\", 
+	[System.Security.AccessControl.RegistryRights]{rights},
+	[System.Security.AccessControl.InheritanceFlags]{inheritanceFlags},
+	[System.Security.AccessControl.PropagationFlags]{propagationFlags},
+	[System.Security.AccessControl.AuditFlags] \"Success\")
+$acl.AddAuditRule($rule)
+Set-Acl -Path {expanded_path} -AclObject $acl
+			"""
+
+			r_commands.append(command)
+
+		# Add identity = Everyone by default
+
+	return fs_commands, r_commands
+
+if __name__ == "__main__":
+	input = {}
+	with os.scandir("results\\results_security\\llm_results_3945\\") as entries:
+		for entry in entries:
+			if "total" in entry.path:
+				continue
+			with open(entry.path, "r") as f:
+				print(entry.path)
+				content = json.load(f)
+				input[entry.path[-16:][:-5]] = content
+	#print(input)
+	aggregator_security(input)
